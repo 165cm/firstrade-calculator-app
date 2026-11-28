@@ -409,6 +409,62 @@
       },
       "source": "Frankfurter",
       "timestamp": 1795235463562
+    },
+    "2026-11-21": {
+      "date": "2026-11-21",
+      "rate": {
+        "JPY": 158.64
+      },
+      "source": "Frankfurter",
+      "timestamp": 1795842847818
+    },
+    "2026-11-22": {
+      "date": "2026-11-22",
+      "rate": {
+        "JPY": 158.64
+      },
+      "source": "Frankfurter",
+      "timestamp": 1795842847818
+    },
+    "2026-11-23": {
+      "date": "2026-11-23",
+      "rate": {
+        "JPY": 159.07
+      },
+      "source": "Frankfurter",
+      "timestamp": 1795842847818
+    },
+    "2026-11-24": {
+      "date": "2026-11-24",
+      "rate": {
+        "JPY": 159.07
+      },
+      "source": "Frankfurter",
+      "timestamp": 1795842847818
+    },
+    "2026-11-25": {
+      "date": "2026-11-25",
+      "rate": {
+        "JPY": 159.32
+      },
+      "source": "Frankfurter",
+      "timestamp": 1795842847818
+    },
+    "2026-11-26": {
+      "date": "2026-11-26",
+      "rate": {
+        "JPY": 159.26
+      },
+      "source": "Frankfurter",
+      "timestamp": 1795842847818
+    },
+    "2026-11-27": {
+      "date": "2026-11-27",
+      "rate": {
+        "JPY": 159.54
+      },
+      "source": "Frankfurter",
+      "timestamp": 1795842847818
     }
   },
   "hash": ""
