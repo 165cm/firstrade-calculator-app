@@ -1,13 +1,14 @@
 'use client';
 
 import { ArrowRight, FileSpreadsheet, Laptop, ChartColumn, ShieldCheck } from 'lucide-react';
+import { TechnicalDataFlow } from './TechnicalDataFlow';
 import Link from 'next/link';
 import { useState } from 'react';
 
 const steps = [
-  { icon: FileSpreadsheet, basic: ['CSVを選ぶ', 'Firstradeから取得した明細を、この端末で開きます。'], tech: ['ファイルの読み込み', '選択したCSVをブラウザ上でPapa Parseが解析します。ファイルの送信はありません。'] },
-  { icon: Laptop, basic: ['円に換算する', '為替レートを取り込み、明細ごとの計算は端末内で行います。'], tech: ['レート取得・計算', '対象年・四半期のレートをJSONで取得。金額や銘柄をリクエストに含めず、端末内で集計します。'] },
-  { icon: ChartColumn, basic: ['結果を見る', '保存するかは自分で選べます。保存した結果はあとから削除できます。'], tech: ['表示・保存', '一時利用はメモリ内で保持。保存オンの場合はlocalStorageに記録し、旧版の保存分も復元します。'] },
+  { icon: FileSpreadsheet, basic: ['CSVを選ぶ', 'Firstradeから取得した明細を、この端末で開きます。'] },
+  { icon: Laptop, basic: ['円に換算する', '為替レートを取り込み、明細ごとの計算は端末内で行います。'] },
+  { icon: ChartColumn, basic: ['結果を見る', '保存するかは自分で選べます。保存した結果はあとから削除できます。'] },
 ];
 
 export function DataFlow() {
@@ -31,18 +32,20 @@ export function DataFlow() {
         ))}
       </div>
       <div role="tabpanel" id="flow-panel" aria-labelledby={`flow-tab-${active}`} tabIndex={0}>
-        <ol className="grid gap-10 md:grid-cols-3">
-          {steps.map(({ icon: Icon, basic, tech }, i) => {
-            const [title, detail] = active ? tech : basic;
-            return <li key={i} className="relative flex items-start gap-3 md:block md:text-center">
-              <Icon size={32} className="shrink-0 text-accent-teal md:mx-auto md:mb-3" />
-              <div><h4 className="font-bold text-white">{title}</h4><p className="mt-1 text-sm leading-relaxed text-slate-300">{detail}</p></div>
-              {i < 2 && <ArrowRight aria-hidden className="absolute -bottom-8 left-1/2 rotate-90 text-accent-teal md:-right-8 md:left-auto md:top-5 md:rotate-0" />}
-            </li>;
-          })}
-        </ol>
+        {active === 1 ? <TechnicalDataFlow /> : (
+          <ol className="grid gap-10 md:grid-cols-3">
+            {steps.map(({ icon: Icon, basic }, i) => {
+              const [title, detail] = basic;
+              return <li key={i} className="relative flex items-start gap-3 md:block md:text-center">
+                <Icon size={32} className="shrink-0 text-accent-teal md:mx-auto md:mb-3" />
+                <div><h4 className="font-bold text-white">{title}</h4><p className="mt-1 text-sm leading-relaxed text-slate-300">{detail}</p></div>
+                {i < 2 && <ArrowRight aria-hidden className="absolute -bottom-8 left-1/2 rotate-90 text-accent-teal md:-right-8 md:left-auto md:top-5 md:rotate-0" />}
+              </li>;
+            })}
+          </ol>
+        )}
         <p className="mt-6 border-t border-white/10 pt-4 text-sm leading-relaxed text-slate-300">
-          {active ? '通信先と送信内容：本番のGA4にはページ閲覧や操作イベント、株価の自動取得時にはFirstScopeに銘柄コード、AI相談をオンにした場合はGeminiにその間の質問と履歴を送信します。認証時はサーバー経由でGumroadにキーを照会します。' : '為替レートの取得やアクセス解析などには通信を使います。保存をオフにしても以前の保存分は残ります。不要な場合は「全機能の金融データを削除」をお使いください。'}
+          {active === 0 && '為替レートの取得やアクセス解析などには通信を使います。保存をオフにしても以前の保存分は残ります。不要な場合は「全機能の金融データを削除」をお使いください。'}
           {' '}<Link href="/privacy" className="text-accent-teal underline underline-offset-4">データの取り扱い</Link>
         </p>
       </div>
