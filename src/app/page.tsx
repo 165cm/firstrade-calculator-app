@@ -1,3 +1,4 @@
+import { ProductPreview } from '@/components/lp/ProductPreview';
 import Link from 'next/link';
 import { OPERATOR } from '@/config/legal';
 import Image from 'next/image';
@@ -76,15 +77,7 @@ export default function Home() {
 
             {/* Product screenshot */}
             <div className="animate-fade-up opacity-0 [animation-delay:500ms] mt-12 w-full max-w-3xl rounded-2xl border border-white/10 bg-white/5 p-2 shadow-2xl shadow-black/40">
-              <Image
-                src="/images/dividend.png"
-                alt="配当金明細の画面（取引日ごとに日本円へ換算し、月次・年間で集計）"
-                width={1280}
-                height={800}
-                priority
-                className="w-full h-auto rounded-xl"
-                sizes="(max-width: 768px) 100vw, 768px"
-              />
+              <ProductPreview hero src="/images/lp/hero.webp" title="配当金の年間集計と月次推移" />
             </div>
 
           </div>
@@ -98,8 +91,7 @@ export default function Home() {
             <div className="max-w-3xl mx-auto flex items-start gap-3 rounded-2xl border border-stone-200 bg-white px-5 py-4 shadow-sm">
               <Gift className="h-5 w-5 text-amber-500 flex-shrink-0 mt-0.5" />
               <p className="text-sm text-stone-700 leading-relaxed">
-                <strong className="text-stone-900">{RETURNING_USER_NOTICE.title}</strong>
-                <span className="mx-1">：</span>
+                <strong className="mb-1 block text-stone-900">{RETURNING_USER_NOTICE.title}</strong>
                 {RETURNING_USER_NOTICE.body}
               </p>
             </div>
@@ -166,25 +158,25 @@ export default function Home() {
               icon={<Download className="h-6 w-6 text-brand-400" />}
               title="配当金明細"
               description="Tax CenterのCSVをドロップするだけで、ECBレートで日本円に自動換算。月次・年間サマリーも自動生成。"
-              imageSrc="/images/dividend.png"
+              imageSrc="/images/lp/dividend.webp"
             />
             <FeatureCard
               icon={<TrendingUp className="h-6 w-6 text-accent-teal" />}
               title="売却損益"
               description="Gain/Lossファイルから譲渡損益計算書に必要なデータを一発出力。特定口座のような利便性を。"
-              imageSrc="/images/gainloss.png"
+              imageSrc="/images/lp/gainloss.webp"
             />
             <FeatureCard
               icon={<Zap className="h-6 w-6 text-amber-400" />}
               title="損益シミュレーター"
               description="Tax Centerの損益データをコピペするだけで、今年の確定損益を即座に計算。節税のための損出し戦略に役立ちます。"
-              imageSrc="/images/simulator.png"
+              imageSrc="/images/lp/simulator.webp"
             />
             <FeatureCard
               icon={<Smartphone className="h-6 w-6 text-indigo-400" />}
               title="ポートフォリオ"
               description="【Beta】CSV不要。Firstradeの画面をコピーして貼り付けるだけで、瞬時に損益やバランスを分析。"
-              imageSrc="/images/portfolio.png"
+              imageSrc="/images/lp/portfolio.webp"
             />
           </div>
 
@@ -261,6 +253,7 @@ export default function Home() {
             <h2 className="text-3xl font-heading font-extrabold text-white mb-4 tracking-tight">
               ユーザーの声
             </h2>
+            <p className="text-sm text-slate-400">FirstScope利用者アンケートより（掲載許可済み・個人の感想です）</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
@@ -446,7 +439,7 @@ function ProblemCard({ icon, title, description, isHighlight }: { icon: React.Re
     <div className={`
       relative p-8 rounded-3xl border transition-all duration-300 group
       ${isHighlight
-        ? 'bg-brand-900/20 border-brand-500/30 shadow-[0_0_30px_rgba(14,165,233,0.15)] z-10 md:-translate-y-4'
+        ? 'bg-brand-900/20 border-brand-500/30 shadow-[0_0_30px_rgba(14,165,233,0.15)] z-10'
         : 'bg-white/5 border-white/5 hover:border-white/10 hover:bg-white/10'
       }
     `}>
@@ -465,17 +458,7 @@ function ProblemCard({ icon, title, description, isHighlight }: { icon: React.Re
 function FeatureCard({ icon, title, description, imageSrc }: { icon: React.ReactNode; title: string; description: string; imageSrc?: string }) {
   return (
     <div className="group bg-navy-800 rounded-3xl p-2 border border-white/5 hover:border-white/10 transition-all duration-300">
-      {imageSrc && (
-        <div className="w-full aspect-[4/3] mb-4 rounded-2xl overflow-hidden bg-navy-900 relative">
-          <Image
-            src={imageSrc}
-            alt={title}
-            fill
-            className="object-contain p-2 transition-transform duration-500 group-hover:scale-105 opacity-90 group-hover:opacity-100"
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
-          />
-        </div>
-      )}
+      {imageSrc && <ProductPreview src={imageSrc} title={title} />}
       <div className="p-4 pt-2">
         <div className="flex items-center mb-3 text-brand-400">
           <div className="p-2 rounded-lg bg-white/5 border border-white/5 mr-3 group-hover:text-accent-teal transition-colors">{icon}</div>

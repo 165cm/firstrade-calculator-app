@@ -2,6 +2,8 @@
 import { Check, Minus, X } from 'lucide-react';
 import { CURRENT_EDITION } from '@/config/license';
 
+const repeatOffer = <span className="mt-1 block text-xs font-bold text-accent-teal">2年目以降はクーポンで半額（$12.50）</span>;
+
 type Mark = 'good' | 'fair' | 'bad';
 
 interface Row {
@@ -50,12 +52,12 @@ function MarkIcon({ mark }: { mark: Mark }) {
   return <X className="h-4 w-4 text-slate-500 flex-shrink-0" aria-label="不向き" />;
 }
 
-function Cell({ mark, text, highlight }: { mark: Mark; text: string; highlight?: boolean }) {
+function Cell({ mark, text, highlight, showOffer }: { mark: Mark; text: string; highlight?: boolean; showOffer?: boolean }) {
   return (
     <td className={`px-3 py-3 align-top ${highlight ? 'bg-brand-500/10' : ''}`}>
       <div className="flex items-start gap-2">
         <MarkIcon mark={mark} />
-        <span className={highlight ? 'text-white font-medium' : 'text-slate-300'}>{text}</span>
+        <span className={highlight ? 'text-white font-medium' : 'text-slate-300'}>{text}{showOffer && repeatOffer}</span>
       </div>
     </td>
   );
@@ -97,7 +99,7 @@ export function ComparisonSection() {
                     <dt className={`whitespace-nowrap ${highlight ? 'font-bold text-white' : 'text-slate-400'}`}>{name}</dt>
                     <dd className="flex items-start gap-1.5 text-right">
                       <MarkIcon mark={value.mark} />
-                      <span className={highlight ? 'text-white font-medium' : 'text-slate-300'}>{value.text}</span>
+                      <span className={highlight ? 'text-white font-medium' : 'text-slate-300'}>{value.text}{highlight && row.label === '費用' && repeatOffer}</span>
                     </dd>
                   </div>
                 ))}
@@ -123,7 +125,7 @@ export function ComparisonSection() {
                   <th scope="row" className="px-3 py-3 font-medium text-slate-400 whitespace-nowrap align-top">{row.label}</th>
                   <Cell {...row.excel} />
                   <Cell {...row.accountant} />
-                  <Cell {...row.firstscope} highlight />
+                  <Cell {...row.firstscope} highlight showOffer={row.label === '費用'} />
                 </tr>
               ))}
             </tbody>

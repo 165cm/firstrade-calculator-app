@@ -21,7 +21,7 @@ export const CURRENT_EDITION = {
 /**
  * 販売状態（年度版の切り替え時期に書き換える）
  * - preparing: 次の年度版の準備中。サイト全体で購入ボタンを止め、発売予定を案内する
- * - presale:   前年版の購入者向けの先行販売中。エクスポート画面（割引コード欄つき）からのみ購入できる
+ * - presale:   過去の購入者向けの先行販売中。エクスポート画面（割引コード欄つき）からのみ購入できる
  * - on_sale:   一般販売中
  *
  * 先行販売に切り替えるときは、CURRENT_EDITION も新しい年度版に書き換える
@@ -34,7 +34,7 @@ export const UPCOMING_EDITION = {
   label: '2026年版',
   /** 有効期限の表示 */
   validUntil: '2027年12月',
-  /** 前年版の購入者向けの先行販売の時期 */
+  /** 過去の購入者向けの先行販売の時期 */
   presaleDate: '2027年1月中旬',
   /** 一般販売の開始日 */
   releaseDate: '2027年2月1日',
@@ -51,12 +51,12 @@ export const SALES_NOTICE: { short: string; long: string } | null =
   SALES_STATUS === 'preparing'
     ? {
       short: `${UPCOMING_EDITION.label}は${UPCOMING_EDITION.releaseDate}発売予定`,
-      long: `${UPCOMING_EDITION.label}は${UPCOMING_EDITION.releaseDate}に発売予定です。前年版をご購入の方は、${UPCOMING_EDITION.presaleDate}から先行してご購入いただけます（Gumroadご登録のメールアドレスにご案内します）。`,
+      long: `${UPCOMING_EDITION.label}は${UPCOMING_EDITION.releaseDate}に発売予定です。過去にFirstScopeをご購入の方は、${UPCOMING_EDITION.presaleDate}から先行してご購入いただけます（Gumroadご登録のメールアドレスにご案内します）。`,
     }
     : SALES_STATUS === 'presale'
       ? {
         short: `${UPCOMING_EDITION.label}は${UPCOMING_EDITION.releaseDate}から一般販売`,
-        long: `${UPCOMING_EDITION.label}は${UPCOMING_EDITION.releaseDate}から一般販売します。前年版をご購入の方は、お届けしたメールのご案内から先行してご購入いただけます。`,
+        long: `${UPCOMING_EDITION.label}は${UPCOMING_EDITION.releaseDate}から一般販売します。過去にFirstScopeをご購入の方は、お届けしたメールのご案内から先行してご購入いただけます。`,
       }
       : null;
 
@@ -65,11 +65,11 @@ export const PRODUCT_NAME = `FirstScope ${CURRENT_EDITION.year}`;
 
 /**
  * 既存ユーザー向けのお知らせ（LPに表示）。表示しない場合は null
- * 前年版の購入者への半額クーポンの案内など
+ * 過去の購入者への半額クーポンの案内など
  */
 export const RETURNING_USER_NOTICE: { title: string; body: string } | null = {
-  title: '2025年版をご購入の方へ',
-  body: '2026年版は、一般販売に先がけて2027年1月中旬から先行してご購入いただけます。50%OFFクーポンとあわせて、Gumroadご登録のメールアドレスへご案内します。',
+  title: 'リピーター特典｜2年目以降はクーポンで半額',
+  body: 'これまでにFirstScopeをご購入いただいたすべての方が対象です。2026年版の先行販売と50%OFFクーポンは、2027年1月中旬にGumroadご登録のメールアドレスへご案内します。',
 };
 
 /** 購入ページ（Gumroad）のURL。環境変数 NEXT_PUBLIC_GUMROAD_PRODUCT_URL があればそちらを優先 */

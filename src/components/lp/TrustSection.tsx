@@ -1,3 +1,4 @@
+import { DataFlow } from './DataFlow';
 // src/components/lp/TrustSection.tsx
 import { CreditCard, Lock, RefreshCw } from 'lucide-react';
 import type { ReactNode } from 'react';
@@ -26,16 +27,17 @@ export function TrustSection() {
           </h2>
         </div>
 
+        <DataFlow />
         <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-5">
-          <TrustCard icon={<Lock className="h-5 w-5" />} title="データはブラウザ内で処理">
+          <TrustCard icon={<Lock className="h-5 w-5" />} title="口座へのログイン不要">
             <p>配当金・売却損益の集計に、CSVの送信やFirstradeのログイン情報は必要ありません。</p>
-            <p className="text-xs text-slate-500">※ 配当利回りの計算で株価を自動取得する場合のみ、銘柄コードを送信します。</p>
+            <p className="text-xs text-slate-400">※ 配当利回りの計算で株価を自動取得する場合のみ、銘柄コードを送信します。</p>
           </TrustCard>
-          <TrustCard icon={<RefreshCw className="h-5 w-5" />} title="為替レートは取引日ごとに自動適用">
+          <TrustCard icon={<RefreshCw className="h-5 w-5" />} title="取引日ごとに為替を適用">
             <p>欧州中央銀行（ECB）の参照レートを毎週更新し、取引日ごとに適用します。換算に使ったレートはCSVにも出力されます。</p>
-            <p className="text-xs text-slate-500">※ 国税庁の原則はTTM（仲値）です。差は通常わずかですが、金額の大きい取引はTTMでのご確認をおすすめします。</p>
+            <p className="text-xs text-slate-400">※ 国税庁の原則はTTM（仲値）です。差は通常わずかですが、金額の大きい取引はTTMでのご確認をおすすめします。</p>
           </TrustCard>
-          <TrustCard icon={<CreditCard className="h-5 w-5" />} title="決済はGumroadで安全に">
+          <TrustCard icon={<CreditCard className="h-5 w-5" />} title="決済はGumroadで">
             <p>世界中のクリエイターが使う決済サービス「Gumroad」を利用しています。カード情報は当サイトに保存されません。</p>
           </TrustCard>
         </div>
