@@ -141,7 +141,7 @@ export default function GainLossPage() {
         <div className="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <h1 className="text-2xl font-bold text-slate-900">売却損益</h1>
-            <p className="text-sm text-slate-500 mt-1">FirstradeのCSVから株式売却益を計算し、確定申告用の円換算レポートを作成</p>
+            <p className="text-sm text-slate-500 mt-1">Gain/LossのCSVから取得費と売却代金を円換算し、銘柄別・年間の損益を集計します。</p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
             {!summary && (

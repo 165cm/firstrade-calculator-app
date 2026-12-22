@@ -36,7 +36,7 @@ export function MobileStickyCta() {
             placement="sticky"
             className="flex w-full items-center justify-center rounded-full bg-white py-3 text-sm font-bold text-navy-900"
           >
-            デモで30秒体験（登録不要）
+            無料デモで集計結果を見る
           </TrackedLink>
         </div>
       ) : (

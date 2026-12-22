@@ -35,7 +35,7 @@ export function TrustSection() {
           </TrustCard>
           <TrustCard icon={<RefreshCw className="h-5 w-5" />} title="取引日ごとに為替を適用">
             <p>欧州中央銀行（ECB）の参照レートを毎週更新し、取引日ごとに適用します。換算に使ったレートはCSVにも出力されます。</p>
-            <p className="text-xs text-slate-400">※ 国税庁の原則はTTM（仲値）です。差は通常わずかですが、金額の大きい取引はTTMでのご確認をおすすめします。</p>
+            <p className="text-xs text-slate-400">※ 金融機関の仲値（TTM）とは異なる場合があります。申告に使うレートはご自身でご確認ください。</p>
           </TrustCard>
           <TrustCard icon={<CreditCard className="h-5 w-5" />} title="決済はGumroadで">
             <p>世界中のクリエイターが使う決済サービス「Gumroad」を利用しています。カード情報は当サイトに保存されません。</p>

@@ -17,14 +17,14 @@ const ROWS: Row[] = [
   {
     label: '費用',
     excel: { mark: 'good', text: '0円' },
-    accountant: { mark: 'bad', text: '数万円〜（一般的な相場）' },
+    accountant: { mark: 'bad', text: '依頼内容により異なる' },
     firstscope: { mark: 'good', text: `${CURRENT_EDITION.price}（${CURRENT_EDITION.priceJpyApprox}）` },
   },
   {
-    label: '作業時間',
-    excel: { mark: 'bad', text: '数時間〜（取引数による）' },
+    label: '集計の手順',
+    excel: { mark: 'bad', text: '明細を整理し、数式を設定' },
     accountant: { mark: 'fair', text: '資料集めとやり取りが必要' },
-    firstscope: { mark: 'good', text: 'CSVを入れて数分' },
+    firstscope: { mark: 'good', text: 'CSVから円換算・集計' },
   },
   {
     label: '為替レート',
@@ -33,10 +33,10 @@ const ROWS: Row[] = [
     firstscope: { mark: 'good', text: '取引日ごとに自動で適用' },
   },
   {
-    label: '計算ミス',
-    excel: { mark: 'bad', text: '手入力・数式のミスが起きやすい' },
-    accountant: { mark: 'good', text: '起きにくい' },
-    firstscope: { mark: 'good', text: '自動計算で手入力なし' },
+    label: '明細の入力',
+    excel: { mark: 'bad', text: '自分で転記・取り込み' },
+    accountant: { mark: 'good', text: '依頼先に資料を提供' },
+    firstscope: { mark: 'good', text: '対応CSVから読み込み' },
   },
   {
     label: '税務の相談',
@@ -77,7 +77,7 @@ export function ComparisonSection() {
           </h2>
           <p className="text-slate-400 font-light">
             税務の相談が必要なら税理士へ。<br className="sm:hidden" />
-            申告の基礎資料を手早く正確に作るなら、FirstScope。
+            取引明細の円換算と年間集計には、FirstScope。
           </p>
         </div>
 
