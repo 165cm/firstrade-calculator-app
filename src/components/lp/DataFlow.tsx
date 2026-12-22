@@ -2,7 +2,6 @@
 
 import { ArrowRight, FileSpreadsheet, Laptop, ChartColumn, ShieldCheck } from 'lucide-react';
 import { ProductPreview } from './ProductPreview';
-import { RateCommunication } from './RateCommunication';
 import { TechnicalDataFlow } from './TechnicalDataFlow';
 import Link from 'next/link';
 import { useState } from 'react';
@@ -35,27 +34,28 @@ export function DataFlow() {
         ))}
       </div>
       <div role="tabpanel" id="flow-panel" aria-labelledby={`flow-tab-${active}`} tabIndex={0}>
-        {active === 1 ? <TechnicalDataFlow /> : (
+        {active === 1 ? (
           <div>
             <ProductPreview diagram src="/images/lp/data-flow-2025.webp" title="2025年1〜12月の集計例" />
-            <div className="md:sr-only">
-              <p className="mb-4 text-center text-sm font-bold text-accent-teal">この3つの作業はすべてブラウザ内</p>
-              <ol className="grid gap-10 md:grid-cols-3">
-                {steps.map(({ icon: Icon, basic }, i) => {
-                  const [title, detail] = basic;
-                  return <li key={i} className="relative flex items-start gap-3 md:block md:text-center">
-                    <Icon size={32} className="shrink-0 text-accent-teal md:mx-auto md:mb-3" />
-                    <div><h4 className="font-bold text-white">{title}</h4><p className="mt-1 text-sm leading-relaxed text-slate-300">{detail}</p></div>
-                    {i < 2 && <ArrowRight aria-hidden className="absolute -bottom-8 left-1/2 rotate-90 text-accent-teal md:-right-8 md:left-auto md:top-5 md:rotate-0" />}
-                  </li>;
-                })}
-              </ol>
-              <RateCommunication />
-            </div>
+            <TechnicalDataFlow />
+          </div>
+        ) : (
+          <div>
+            <p className="mb-4 text-center text-sm font-bold text-accent-teal">この3つの作業はすべてブラウザ内</p>
+            <ol className="grid gap-10 md:grid-cols-3">
+              {steps.map(({ icon: Icon, basic }, i) => {
+                const [title, detail] = basic;
+                return <li key={i} className="relative flex items-start gap-3 md:block md:text-center">
+                  <Icon size={32} className="shrink-0 text-accent-teal md:mx-auto md:mb-3" />
+                  <div><h4 className="font-bold text-white">{title}</h4><p className="mt-1 text-sm leading-relaxed text-slate-300">{detail}</p></div>
+                  {i < 2 && <ArrowRight aria-hidden className="absolute -bottom-8 left-1/2 rotate-90 text-accent-teal md:-right-8 md:left-auto md:top-5 md:rotate-0" />}
+                </li>;
+              })}
+            </ol>
           </div>
         )}
         <p className="mt-6 border-t border-white/10 pt-4 text-sm leading-relaxed text-slate-300">
-          {active === 0 && 'このほか、サイトの利用状況の集計、株価の自動取得、AI相談、購入・ライセンス認証でも通信します。詳しい送信先は「開発者向け（詳細）」で確認できます。'}
+          {active === 0 && '為替レート表を取り寄せるときも、銘柄や金額は送りません。ほかの通信については「開発者向け（詳細）」で確認できます。'}
           {' '}<Link href="/privacy" className="text-accent-teal underline underline-offset-4">データの取り扱い</Link>
         </p>
       </div>
