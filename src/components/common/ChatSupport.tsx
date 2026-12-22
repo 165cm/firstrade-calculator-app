@@ -300,7 +300,7 @@ ${userQuestions}
 
             {/* チャットウィンドウ */}
             {isOpen && (
-                <div className="fixed bottom-24 right-4 sm:right-6 z-[60] flex flex-col w-[360px] max-w-[calc(100vw-2rem)] max-h-[calc(100dvh-7rem)] bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-y-auto overscroll-contain animate-in slide-in-from-bottom-4 duration-300">
+                <div className="fixed bottom-24 right-4 sm:right-6 z-[60] flex flex-col w-[360px] max-w-[calc(100vw-2rem)] max-h-[calc(100dvh-7rem)] bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-y-auto overscroll-contain animate-fade-up">
                     {/* ヘッダー */}
                     <div className="sticky top-0 z-10 bg-gradient-to-r from-blue-600 to-blue-500 px-4 py-3 flex items-center justify-between">
                         <div className="flex items-center gap-2">
