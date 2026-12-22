@@ -28,7 +28,7 @@ export function TrustSection() {
 
         <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-5">
           <TrustCard icon={<Lock className="h-5 w-5" />} title="データはブラウザ内で処理">
-            <p>読み込んだCSVの内容はサーバーに送信されず、お使いのブラウザの中だけで計算・保存されます。</p>
+            <p>配当金・売却損益の集計に、CSVの送信やFirstradeのログイン情報は必要ありません。</p>
             <p className="text-xs text-slate-500">※ 配当利回りの計算で株価を自動取得する場合のみ、銘柄コードを送信します。</p>
           </TrustCard>
           <TrustCard icon={<RefreshCw className="h-5 w-5" />} title="為替レートは取引日ごとに自動適用">

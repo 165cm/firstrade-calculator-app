@@ -66,7 +66,7 @@ export default function Home() {
               </li>
               <li className="flex sm:flex-col items-center gap-2 sm:gap-1">
                 <Lock className="h-4 w-4 text-accent-teal flex-shrink-0" />
-                <span>CSVはサーバーに送信せず<br className="hidden sm:block" />ブラウザ内で計算</span>
+                <span>取引明細はサーバーに送らず<br className="hidden sm:block" />ブラウザ内で計算</span>
               </li>
               <li className="flex sm:flex-col items-center gap-2 sm:gap-1">
                 <CheckCircle2 className="h-4 w-4 text-accent-teal flex-shrink-0" />
@@ -357,7 +357,7 @@ export default function Home() {
 
             <StepCard
               number="01"
-              title="CSVをアップロード"
+              title="CSVを読み込む"
               description="FirstradeからダウンロードしたCSVファイル（Tax Center / Gain&Loss）をドラッグ＆ドロップ。"
             />
             <StepCard

@@ -1,10 +1,11 @@
 // src/components/common/ExportButton.tsx
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Dialog } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { useLicenseContext } from '@/contexts/LicenseContext';
 import { CURRENT_EDITION, IS_EXPORT_PURCHASE_OPEN, PURCHASE_URL, SALES_NOTICE } from '@/config/license';
+import { gumroadPurchaseUrl } from '@/lib/gumroadPurchaseUrl';
 import { trackEvent } from '@/lib/analytics';
 
 interface Props {
@@ -15,8 +16,6 @@ interface Props {
 }
 
 
-// Gumroad購入リンク
-const GUMROAD_PRODUCT_URL = PURCHASE_URL;
 // 告知モード（true: 告知のみ表示、false: 認証を要求）
 const ANNOUNCEMENT_MODE = process.env.NEXT_PUBLIC_ANNOUNCEMENT_MODE === 'true';
 
@@ -37,19 +36,7 @@ export function ExportButton({ onClick, disabled = false, ignoreAnnouncementMode
   const [isVerifying, setIsVerifying] = useState(false);
   const [discountCode, setDiscountCode] = useState('');
 
-  // 割引コードがある場合はGumroadのURLに付与
-  const purchaseUrl = useMemo(() => {
-    if (!GUMROAD_PRODUCT_URL) return '';
-    if (!discountCode.trim()) return GUMROAD_PRODUCT_URL;
-
-    // 末尾のスラッシュ処理
-    const baseUrl = GUMROAD_PRODUCT_URL.endsWith('/')
-      ? GUMROAD_PRODUCT_URL.slice(0, -1)
-      : GUMROAD_PRODUCT_URL;
-
-    // https://help.gumroad.com/article/270-url-parameters#Discounts-codes
-    return `${baseUrl}/${encodeURIComponent(discountCode.trim())}`;
-  }, [discountCode]);
+  const purchaseUrl = gumroadPurchaseUrl(PURCHASE_URL, discountCode);
 
   const shouldShowAnnouncement = ANNOUNCEMENT_MODE && !ignoreAnnouncementMode;
   const isLicenseBypassed = bypassLicense;
@@ -260,7 +247,7 @@ export function ExportButton({ onClick, disabled = false, ignoreAnnouncementMode
           )}
 
           {/* 購入リンク */}
-          {IS_EXPORT_PURCHASE_OPEN && purchaseUrl && (
+          {IS_EXPORT_PURCHASE_OPEN && PURCHASE_URL && (
             <div className="text-center pt-2 border-t mt-4">
               <div className="mb-4">
                 <label htmlFor="discount-code-input" className="block text-sm font-medium text-gray-700 mb-1 text-left">
@@ -279,7 +266,8 @@ export function ExportButton({ onClick, disabled = false, ignoreAnnouncementMode
               </div>
 
               <a
-                href={purchaseUrl}
+                href={purchaseUrl || undefined}
+                aria-disabled={!purchaseUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 // 割引コードそのものは送らず、入力の有無だけを記録する
@@ -294,7 +282,7 @@ export function ExportButton({ onClick, disabled = false, ignoreAnnouncementMode
                   : `${CURRENT_EDITION.label}ライセンスを購入（${CURRENT_EDITION.price}）`}
               </a>
               <p className="text-xs text-gray-500 mt-2 mb-1">
-                Gumroadのページへ移動します
+                {purchaseUrl ? 'Gumroadの決済画面で金額をご確認ください' : '割引コードを確認してください'}
               </p>
               <p className="text-xs text-gray-400 leading-relaxed text-left mx-auto max-w-sm">
                 ※Gumroadは、米国サンフランシスコを拠点とする、世界中のクリエイターが利用する安全な決済プラットフォームです。

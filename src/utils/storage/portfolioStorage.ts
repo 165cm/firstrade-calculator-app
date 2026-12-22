@@ -4,6 +4,7 @@
  * ポートフォリオページで入力したデータを配当ページで自動利用
  */
 
+import { financialStorage } from '@/utils/storage/financialStorage';
 import type { Holding } from '@/types/portfolio';
 import { logger } from '@/utils/common/logger';
 
@@ -33,7 +34,7 @@ export function savePortfolioHoldings(holdings: Holding[]): void {
       lastUpdated: new Date().toISOString()
     }));
 
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(storedData));
+    financialStorage.setItem(STORAGE_KEY, JSON.stringify(storedData));
     logger.log(`✓ ポートフォリオデータを保存しました (${holdings.length}銘柄)`);
   } catch (error) {
     console.error('ポートフォリオデータの保存に失敗:', error);
@@ -47,7 +48,7 @@ export function getStoredPortfolioHoldings(): StoredHolding[] {
   if (typeof window === 'undefined') return [];
 
   try {
-    const stored = localStorage.getItem(STORAGE_KEY);
+    const stored = financialStorage.getItem(STORAGE_KEY);
     if (!stored) return [];
 
     const holdings: StoredHolding[] = JSON.parse(stored);
@@ -99,7 +100,7 @@ export function clearPortfolioData(): void {
   if (typeof window === 'undefined') return;
 
   try {
-    localStorage.removeItem(STORAGE_KEY);
+    financialStorage.removeItem(STORAGE_KEY);
     logger.log('✓ ポートフォリオデータをクリアしました');
   } catch (error) {
     console.error('ポートフォリオデータのクリアに失敗:', error);

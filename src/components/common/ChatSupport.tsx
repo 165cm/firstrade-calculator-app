@@ -23,7 +23,9 @@ export function ChatSupport() {
     const [showSummary, setShowSummary] = useState(false);
     const [copied, setCopied] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
-    const [useAI, setUseAI] = useState(true); // AI応答を使用するかどうか
+    const [useAI, setUseAI] = useState(false);
+    // FAQ検索中の入力は、後からAIを有効にしても送信しない。
+    const aiHistoryStart = useRef(0);
     const messagesEndRef = useRef<HTMLDivElement>(null);
     const inputRef = useRef<HTMLInputElement>(null);
 
@@ -34,7 +36,7 @@ export function ChatSupport() {
                 {
                     id: 'welcome',
                     type: 'bot',
-                    content: 'こんにちは！FirstScopeサポートです。\nご質問をお選びいただくか、自由にご質問ください。AIがお答えします。'
+                    content: 'こんにちは！FirstScopeサポートです。\n質問を選ぶか、キーワードを入力してください。'
                 }
             ]);
         }
@@ -67,7 +69,7 @@ export function ChatSupport() {
                 },
                 body: JSON.stringify({
                     message: userMessage,
-                    history: history.filter(m => m.id !== 'welcome').map(m => ({
+                    history: history.slice(aiHistoryStart.current).filter(m => m.id !== 'welcome').map(m => ({
                         type: m.type,
                         content: m.content
                     }))
@@ -260,6 +262,8 @@ ${userQuestions}
 
     // チャットをリセット
     const handleReset = () => {
+        setUseAI(false);
+        aiHistoryStart.current = 0;
         setMessages([]);
         setExchangeCount(0);
         setShowSummary(false);
@@ -301,14 +305,19 @@ ${userQuestions}
                                 <MessageCircle className="w-4 h-4 text-white" />
                             </div>
                             <div>
-                                <h3 className="text-white font-bold text-sm">AIチャットサポート</h3>
-                                <p className="text-blue-100 text-xs">Gemini AIが回答します</p>
+                                <h3 className="text-white font-bold text-sm">ヘルプ・よくある質問</h3>
+                                <p className="text-blue-100 text-xs">{useAI ? 'Geminiが回答します' : 'このブラウザでFAQを検索'}</p>
                             </div>
                         </div>
                         <div className="flex items-center gap-2">
                             {/* AI切り替えトグル */}
                             <button
-                                onClick={() => setUseAI(!useAI)}
+                                disabled={isLoading}
+                                aria-pressed={useAI}
+                                onClick={() => {
+                                    aiHistoryStart.current = messages.length;
+                                    setUseAI(!useAI);
+                                }}
                                 className={`text-xs px-2 py-1 rounded-full transition-colors ${useAI
                                     ? 'bg-white/20 text-white'
                                     : 'bg-white/10 text-white/60'
@@ -327,6 +336,11 @@ ${userQuestions}
                         </div>
                     </div>
 
+                    {useAI && (
+                        <p role="status" className="px-4 py-2 text-xs text-slate-700 dark:text-slate-200">
+                            AIをオンにした後の質問と会話履歴をGoogleのGeminiに送信します。氏名・口座番号・取引明細は入力しないでください。
+                        </p>
+                    )}
                     {/* メッセージエリア */}
                     <div className="h-80 overflow-y-auto p-4 space-y-4 bg-slate-50 dark:bg-slate-800">
                         {messages.map(message => (

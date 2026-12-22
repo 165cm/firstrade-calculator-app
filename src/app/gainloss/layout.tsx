@@ -4,7 +4,7 @@ import { PRODUCT_NAME } from '@/config/license';
 
 export const metadata: Metadata = {
     title: '売却損益計算 - Firstrade確定申告ツール',
-    description: 'Firstrade証券の株式売却益を自動計算。Gain/Loss CSVをアップロードするだけで、確定申告用の譲渡損益計算書データを作成。',
+    description: 'Firstrade証券の株式売却益を自動計算。Gain/Loss CSVを読み込むだけで、確定申告用の譲渡損益計算書データを作成。',
     alternates: {
         canonical: 'https://firstrade.nomadkazoku.com/gainloss',
     },

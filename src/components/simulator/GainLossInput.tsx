@@ -1,6 +1,7 @@
 // src/components/simulator/GainLossInput.tsx
 'use client';
 
+import { financialStorage } from '@/utils/storage/financialStorage';
 import React, { useState, useEffect, useImperativeHandle } from 'react';
 import { Alert, AlertDescription } from '../ui/alert';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
@@ -64,10 +65,10 @@ export const GainLossInput = React.forwardRef<GainLossInputHandle, Props>(({ onS
     }));
 
 
-    // localStorageから復元
+    // 保存先から復元
     useEffect(() => {
         try {
-            const saved = localStorage.getItem(STORAGE_KEY);
+            const saved = financialStorage.getItem(STORAGE_KEY);
             if (saved) {
                 const data = JSON.parse(saved);
                 if (data.shortTerm?.pages) {
@@ -83,11 +84,12 @@ export const GainLossInput = React.forwardRef<GainLossInputHandle, Props>(({ onS
         setIsInitialized(true);
     }, []);
 
-    // localStorageに保存
+    // 保存設定に従って記録
     useEffect(() => {
         if (!isInitialized) return;
         try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify({ shortTerm, longTerm }));
+            if (!shortTerm.pages.some(Boolean) && !longTerm.pages.some(Boolean)) return financialStorage.removeItem(STORAGE_KEY);
+            financialStorage.setItem(STORAGE_KEY, JSON.stringify({ shortTerm, longTerm }));
         } catch (e) {
             console.warn('Failed to save to localStorage:', e);
         }
@@ -164,7 +166,7 @@ export const GainLossInput = React.forwardRef<GainLossInputHandle, Props>(({ onS
         setLongTerm({ pages: [''] });
         // localStorageもクリア
         try {
-            localStorage.removeItem(STORAGE_KEY);
+            financialStorage.removeItem(STORAGE_KEY);
         } catch (e) {
             console.warn('Failed to clear localStorage:', e);
         }
@@ -267,7 +269,7 @@ export const GainLossInput = React.forwardRef<GainLossInputHandle, Props>(({ onS
                 <Alert>
                     <AlertDescription className="text-xs text-gray-600">
                         Firstrade の <strong>Account → Gain/Loss</strong> 画面から、Short Term と Long Term のテーブルをそれぞれコピペしてください。
-                        <span className="block mt-1 text-gray-400">💾 入力データは自動保存されます</span>
+                        <span className="block mt-1 text-gray-400">入力データは上の保存設定に従います</span>
                     </AlertDescription>
                 </Alert>
 

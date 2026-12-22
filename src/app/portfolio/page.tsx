@@ -1,5 +1,6 @@
 // src/app/portfolio/page.tsx
 'use client';
+import { StorageControls } from '@/components/common/StorageControls';
 
 import { useRef, useState } from 'react';
 import { PortfolioAnalysis, PortfolioHandle } from '@/components/portfolio/PortfolioAnalysis';
@@ -53,6 +54,7 @@ export default function PortfolioPage() {
           </div>
         </div>
 
+        <StorageControls />
         <div className="bg-white rounded-xl shadow-sm border border-slate-100 p-6">
           <PortfolioAnalysis
             ref={analysisRef}

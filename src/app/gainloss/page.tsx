@@ -1,5 +1,8 @@
 // src/app/gainloss/page.tsx
 'use client';
+import { StorageControls } from '@/components/common/StorageControls';
+import { CalculationDetails } from '@/components/common/CalculationDetails';
+import { financialStorage } from '@/utils/storage/financialStorage';
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Dialog } from '@/components/ui/dialog';
@@ -19,6 +22,7 @@ import { Footer } from '@/components/common/Footer';
 import { trackEvent } from '@/lib/analytics';
 
 const STORAGE_KEY = 'gainloss_data';
+const DEMO_FLAG_KEY = 'gainloss_data_isDemoData';
 
 export default function GainLossPage() {
   const [error, setError] = useState<string | null>(null);
@@ -30,11 +34,11 @@ export default function GainLossPage() {
   const [isDemoData, setIsDemoData] = useState(false);
   const [isExportDialogOpen, setIsExportDialogOpen] = useState(false);
 
-  // 初回マウント時にlocalStorageからデータを復元
+  // 初回マウント時に保存先からデータを復元
   useEffect(() => {
     try {
-      const stored = localStorage.getItem(STORAGE_KEY);
-      const storedDemoFlag = localStorage.getItem(STORAGE_KEY + '_isDemoData');
+      const stored = financialStorage.getItem(STORAGE_KEY);
+      const storedDemoFlag = financialStorage.getItem(DEMO_FLAG_KEY);
       if (stored) {
         const parsed = JSON.parse(stored) as GainLossSummaryType;
         // 保存済みの取引明細から集計し直し、計算方法の変更を既存データにも反映する
@@ -100,12 +104,13 @@ export default function GainLossPage() {
 
       setSummary(calculatedSummary);
       setHasCachedData(true);
+      trackEvent(isDemo ? 'demo_complete' : 'calculation_complete', { page: 'gainloss' });
 
-      // localStorageに保存
+      // 保存設定に従って記録
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(calculatedSummary));
+        financialStorage.setItem(STORAGE_KEY, JSON.stringify(calculatedSummary));
         // デモデータフラグも保存
-        localStorage.setItem(STORAGE_KEY + '_isDemoData', isDemo ? 'true' : 'false');
+        financialStorage.setItem(DEMO_FLAG_KEY, isDemo ? 'true' : 'false');
       } catch (e) {
         console.error('Failed to save gainloss data to localStorage:', e);
       }
@@ -121,8 +126,8 @@ export default function GainLossPage() {
   };
 
   const handleClearCache = () => {
-    localStorage.removeItem(STORAGE_KEY);
-    localStorage.removeItem(STORAGE_KEY + '_isDemoData');
+    financialStorage.removeItem(STORAGE_KEY);
+    financialStorage.removeItem(DEMO_FLAG_KEY);
     setSummary(null);
     setDefaultRateDates([]);
     setHasCachedData(false);
@@ -250,6 +255,7 @@ export default function GainLossPage() {
           </div>
         </div>
 
+        <StorageControls />
         <div className="space-y-6">
           {error && (
             <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg shadow-sm" role="alert">
@@ -289,6 +295,7 @@ export default function GainLossPage() {
 
           {!isLoading && summary && (
             <div className="bg-white rounded-xl shadow-sm border border-slate-100 p-4">
+              <CalculationDetails label={`売却明細 ${summary.symbolSummary.reduce((count, item) => count + item.trades.length, 0)}件・${summary.symbolSummary.length}銘柄`} formula="売却代金は売却日、取得費は取得日のレートで円換算し、売却代金から取得費を引いて損益を求めます。" />
               <GainLossSummary summary={summary} isDemo={isDemoData} />
             </div>
           )}

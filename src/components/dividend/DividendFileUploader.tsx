@@ -79,6 +79,10 @@ export const DividendFileUploader: React.FC<Props> = ({ onUpload, onError }) => 
 
   return (
     <div className="w-full">
+      <p className="mb-2 text-sm text-slate-600">
+        CSVをサーバーに送らず、このブラウザで集計します。{' '}
+        <Link href="/privacy" className="underline underline-offset-2">データの取り扱い</Link>
+      </p>
       <div
         {...getRootProps()}
         className={`

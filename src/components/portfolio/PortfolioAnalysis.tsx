@@ -1,6 +1,7 @@
 // src/components/portfolio/PortfolioAnalysis.tsx
 'use client';
 
+import { financialStorage } from '@/utils/storage/financialStorage';
 import React, { useState, useEffect, useImperativeHandle } from 'react';
 import type { TargetAllocation, PortfolioSummary as PortfolioSummaryType, Holding } from '@/types/portfolio';
 import { DEFAULT_TARGET_ALLOCATIONS, ALLOCATION_PRESETS } from '@/types/portfolio';
@@ -45,10 +46,10 @@ export const PortfolioAnalysis = React.forwardRef<PortfolioHandle, Props>(({ onD
   const [isInitialized, setIsInitialized] = useState(false);
   const [stockDividends, setStockDividends] = useState<ReturnType<typeof aggregateDividendsBySymbol>>([]);
 
-  // localStorageから分析結果を復元
+  // 保存先から分析結果を復元
   useEffect(() => {
     try {
-      const saved = localStorage.getItem(SUMMARY_STORAGE_KEY);
+      const saved = financialStorage.getItem(SUMMARY_STORAGE_KEY);
       if (saved) {
         const data = JSON.parse(saved);
         if (data.summary) {
@@ -65,10 +66,10 @@ export const PortfolioAnalysis = React.forwardRef<PortfolioHandle, Props>(({ onD
     setIsInitialized(true);
   }, []);
 
-  // 配当データをlocalStorageから読み込む（保有中の銘柄のみ）
+  // 配当データを保存先から読み込む（保有中の銘柄のみ）
   useEffect(() => {
     try {
-      const dividendData = localStorage.getItem(DIVIDEND_STORAGE_KEY);
+      const dividendData = financialStorage.getItem(DIVIDEND_STORAGE_KEY);
       if (dividendData) {
         const parsed: ProcessedDividendData = JSON.parse(dividendData);
         if (parsed.dividends && parsed.dividends.length > 0) {
@@ -108,12 +109,12 @@ export const PortfolioAnalysis = React.forwardRef<PortfolioHandle, Props>(({ onD
     if (!isInitialized) return;
     try {
       if (summary) {
-        localStorage.setItem(SUMMARY_STORAGE_KEY, JSON.stringify({
+        financialStorage.setItem(SUMMARY_STORAGE_KEY, JSON.stringify({
           summary,
           targetAllocations
         }));
       } else {
-        localStorage.removeItem(SUMMARY_STORAGE_KEY);
+        financialStorage.removeItem(SUMMARY_STORAGE_KEY);
       }
     } catch (e) {
       console.warn('Failed to save summary to localStorage:', e);
@@ -124,7 +125,7 @@ export const PortfolioAnalysis = React.forwardRef<PortfolioHandle, Props>(({ onD
     setSummary(null);
     setInputCollapsed(false);
     try {
-      localStorage.removeItem(SUMMARY_STORAGE_KEY);
+      financialStorage.removeItem(SUMMARY_STORAGE_KEY);
     } catch (e) {
       console.warn('Failed to clear summary from localStorage:', e);
     }

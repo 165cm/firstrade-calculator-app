@@ -1,5 +1,6 @@
 // src/app/simulator/page.tsx
 'use client';
+import { StorageControls } from '@/components/common/StorageControls';
 
 import { useRef, useState } from 'react';
 import { SimulatorAnalysis, SimulatorHandle } from '@/components/simulator/SimulatorAnalysis';
@@ -53,6 +54,7 @@ export default function SimulatorPage() {
                     </div>
                 </div>
 
+                <StorageControls />
                 <div className="bg-white rounded-xl shadow-sm border border-slate-100 p-6">
                     <SimulatorAnalysis
                         ref={analysisRef}
