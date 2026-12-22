@@ -37,7 +37,7 @@ const FAQS: { question: string; answer: string }[] = [
     question: 'ライセンスの有効期限は？',
     answer: IS_ON_SALE
       ? `${CURRENT_EDITION.label}は${CURRENT_EDITION.validUntil}末までご利用いただけます。購入時の${CURRENT_EDITION.price}以外に追加料金はかかりません。`
-      : `${UPCOMING_EDITION.label}は${UPCOMING_EDITION.releaseDate}発売予定で、${UPCOMING_EDITION.validUntil}末までご利用いただけます。購入時の${CURRENT_EDITION.price}以外に追加料金はかかりません。`,
+      : `${UPCOMING_EDITION.label}は${UPCOMING_EDITION.releaseDate}から一般販売予定で、${UPCOMING_EDITION.validUntil}末までご利用いただけます。購入時の${CURRENT_EDITION.price}以外に追加料金はかかりません。`,
   },
 ];
 

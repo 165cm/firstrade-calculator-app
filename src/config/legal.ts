@@ -42,7 +42,7 @@ export const SERVICE_LEGAL = {
   /** 特定商取引法に基づく表記：販売価格 */
   price: IS_ON_SALE
     ? `${CURRENT_EDITION.label}：${CURRENT_EDITION.price}（購入ページに表示する価格）`
-    : `${UPCOMING_EDITION.label}：${CURRENT_EDITION.price}（予定。${UPCOMING_EDITION.releaseDate}発売予定）`,
+    : `${UPCOMING_EDITION.label}：${CURRENT_EDITION.price}（予定。${UPCOMING_EDITION.releaseDate}から一般販売予定）`,
   purchaseUrl: PURCHASE_URL,
   /** 引渡時期 */
   delivery: '決済の完了後、ご登録のメールアドレスにライセンスキーをお送りします。届かない場合はお問い合わせください。',

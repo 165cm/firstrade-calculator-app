@@ -35,7 +35,7 @@ export const UPCOMING_EDITION = {
   /** 有効期限の表示 */
   validUntil: '2027年12月',
   /** 過去の購入者向けの先行販売の時期 */
-  presaleDate: '2027年1月中旬',
+  presaleDate: '2027年1月初旬',
   /** 一般販売の開始日 */
   releaseDate: '2027年2月1日',
 } as const;
@@ -50,8 +50,8 @@ export const IS_EXPORT_PURCHASE_OPEN = SALES_STATUS !== 'preparing';
 export const SALES_NOTICE: { short: string; long: string } | null =
   SALES_STATUS === 'preparing'
     ? {
-      short: `${UPCOMING_EDITION.label}は${UPCOMING_EDITION.releaseDate}発売予定`,
-      long: `${UPCOMING_EDITION.label}は${UPCOMING_EDITION.releaseDate}に発売予定です。過去にFirstScopeをご購入の方は、${UPCOMING_EDITION.presaleDate}から先行してご購入いただけます（Gumroadご登録のメールアドレスにご案内します）。`,
+      short: `${UPCOMING_EDITION.label}は${UPCOMING_EDITION.releaseDate}から一般販売予定`,
+      long: `${UPCOMING_EDITION.label}は${UPCOMING_EDITION.releaseDate}から一般販売予定です。過去にFirstScopeをご購入の方は、${UPCOMING_EDITION.presaleDate}から先行してご購入いただけます（Gumroadご登録のメールアドレスにご案内します）。`,
     }
     : SALES_STATUS === 'presale'
       ? {
@@ -69,7 +69,9 @@ export const PRODUCT_NAME = `FirstScope ${CURRENT_EDITION.year}`;
  */
 export const RETURNING_USER_NOTICE: { title: string; body: string } | null = {
   title: 'リピーター特典｜2年目以降はクーポンで半額',
-  body: 'これまでにFirstScopeをご購入いただいたすべての方が対象です。2026年版の先行販売と50%OFFクーポンは、2027年1月中旬にGumroadご登録のメールアドレスへご案内します。',
+  body: SALES_STATUS === 'preparing'
+    ? `これまでにFirstScopeをご購入いただいたすべての方へ、${UPCOMING_EDITION.presaleDate}に${UPCOMING_EDITION.label}の先行購入案内と50%OFFクーポンをお送りします。一般販売は${UPCOMING_EDITION.releaseDate}からです。`
+    : '過去にFirstScopeをご購入の方は、Gumroadに登録したメールアドレスに届いた50%OFFクーポンをご利用ください。',
 };
 
 /** 購入ページ（Gumroad）のURL。環境変数 NEXT_PUBLIC_GUMROAD_PRODUCT_URL があればそちらを優先 */
