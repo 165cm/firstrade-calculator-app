@@ -26,7 +26,7 @@ export function ChatSupport() {
     const [useAI, setUseAI] = useState(false);
     // FAQ検索中の入力は、後からAIを有効にしても送信しない。
     const aiHistoryStart = useRef(0);
-    const messagesEndRef = useRef<HTMLDivElement>(null);
+    const messagesRef = useRef<HTMLDivElement>(null);
     const inputRef = useRef<HTMLInputElement>(null);
 
     // 初期メッセージ
@@ -44,13 +44,15 @@ export function ChatSupport() {
 
     // 自動スクロール
     useEffect(() => {
-        messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+        // scrollIntoViewは外側のウィンドウまで動かし、低い画面でヘッダーが隠れる
+        const area = messagesRef.current;
+        area?.scrollTo({ top: area.scrollHeight, behavior: 'smooth' });
     }, [messages]);
 
     // チャットを開いたときに入力欄にフォーカス
     useEffect(() => {
-        if (isOpen) {
-            setTimeout(() => inputRef.current?.focus(), 100);
+        if (isOpen && window.matchMedia('(pointer: fine)').matches) {
+            inputRef.current?.focus({ preventScroll: true });
         }
     }, [isOpen]);
 
@@ -286,6 +288,7 @@ ${userQuestions}
                         : 'bg-blue-600 hover:bg-blue-500'
                     }
         `}
+                aria-expanded={isOpen}
                 aria-label={isOpen ? 'チャットを閉じる' : 'チャットサポートを開く'}
             >
                 {isOpen ? (
@@ -297,9 +300,9 @@ ${userQuestions}
 
             {/* チャットウィンドウ */}
             {isOpen && (
-                <div className="fixed bottom-24 right-6 z-50 w-[360px] max-w-[calc(100vw-2rem)] bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden animate-in slide-in-from-bottom-4 duration-300">
+                <div className="fixed bottom-24 right-4 sm:right-6 z-[60] flex flex-col w-[360px] max-w-[calc(100vw-2rem)] max-h-[calc(100dvh-7rem)] bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-y-auto overscroll-contain animate-in slide-in-from-bottom-4 duration-300">
                     {/* ヘッダー */}
-                    <div className="bg-gradient-to-r from-blue-600 to-blue-500 px-4 py-3 flex items-center justify-between">
+                    <div className="sticky top-0 z-10 bg-gradient-to-r from-blue-600 to-blue-500 px-4 py-3 flex items-center justify-between">
                         <div className="flex items-center gap-2">
                             <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
                                 <MessageCircle className="w-4 h-4 text-white" />
@@ -342,7 +345,7 @@ ${userQuestions}
                         </p>
                     )}
                     {/* メッセージエリア */}
-                    <div className="h-80 overflow-y-auto p-4 space-y-4 bg-slate-50 dark:bg-slate-800">
+                    <div ref={messagesRef} className="h-80 min-h-28 overflow-y-auto overscroll-contain p-4 space-y-4 bg-slate-50 dark:bg-slate-800">
                         {messages.map(message => (
                             <div
                                 key={message.id}
@@ -408,8 +411,6 @@ ${userQuestions}
                                 </div>
                             </div>
                         )}
-
-                        <div ref={messagesEndRef} />
                     </div>
 
                     {/* よくある質問ボタン（5回未満の場合のみ） */}
@@ -455,10 +456,11 @@ ${userQuestions}
                                     onChange={(e) => setInputValue(e.target.value)}
                                     placeholder="質問を入力..."
                                     disabled={isLoading}
-                                    className="flex-1 px-4 py-2.5 text-sm text-slate-900 dark:text-white bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent disabled:opacity-50"
+                                    className="min-w-0 flex-1 px-4 py-2.5 text-base sm:text-sm text-slate-900 dark:text-white bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent disabled:opacity-50"
                                 />
                                 <button
                                     type="submit"
+                                    aria-label="質問を送信"
                                     disabled={!inputValue.trim() || isLoading}
                                     className="px-4 py-2.5 bg-blue-600 text-white rounded-xl hover:bg-blue-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                                 >
