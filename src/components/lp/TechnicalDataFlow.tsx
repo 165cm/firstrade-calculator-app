@@ -69,8 +69,10 @@ export function TechnicalDataFlow() {
           <p className="mt-1">届いた表から当日のレートを探します。当日分がなければ過去の日付を優先し、必要に応じて前の期間の表も取り寄せます。過去の値がなければ同じ期間の後日の値を探し、取得できない場合はあらかじめ決めた値を使います。</p>
           <details className="mt-3 text-sm">
             <summary className="cursor-pointer text-sky-200 underline underline-offset-4">ブラウザで通信を確認する方法</summary>
-            <p className="mt-2">Chromeの開発者ツールで「ネットワーク」を開き、CSVを選んで「.json」で絞り込みます。例えば2024年1〜3月の表を取り寄せるときは、次のような通信が表示されます。</p>
-            <code className="mt-2 block text-xs">GET /data/historical/2024/Q1.json</code>
+            <p className="mt-2">Chromeの開発者ツールで「ネットワーク」を開き、CSVを選んで「.json」で絞り込みます。例えば2025年1〜12月の集計で、1年分の表をすべて取り寄せると、次の4つの通信が表示されます。</p>
+            {[1, 2, 3, 4].map(quarter => (
+              <code key={quarter} className="mt-2 block text-xs">GET /data/historical/2025/Q{quarter}.json</code>
+            ))}
             <p className="mt-2">同じ表をすでに読み込んでいると、通信が表示されないことがあります。</p>
           </details>
         </Node>
@@ -86,15 +88,15 @@ export function TechnicalDataFlow() {
           </Node>
         </Branch>
         <div className="mt-3 rounded-xl border border-teal-300/30 bg-teal-400/5 p-4">
-          <h5 className="text-sm font-semibold text-teal-200">配当金の1行を追う（デモデータ・一部の列を抜粋）</h5>
+          <h5 className="text-sm font-semibold text-teal-200">配当金の1行を追う（2025年の入力例・一部の列を抜粋）</h5>
           <ol className="mt-3 grid gap-3 text-sm text-slate-200 md:grid-cols-[1fr_auto_1fr_auto_1fr] md:items-center">
-            <li>明細の1行<code className="mt-1 block text-xs text-white">2024-01-02, NKE, 5.34, DIVIDEND</code></li>
+            <li>明細の1行<code className="mt-1 block text-xs text-white">2025-01-02, NKE, 5.34, DIVIDEND</code></li>
             <li aria-hidden><ArrowRight size={17} className="rotate-90 text-accent-teal md:rotate-0" /></li>
-            <li>1月2日のレートを探す<code className="mt-1 block text-xs text-white">配当金 5.34ドル<br />1ドル 142.1円</code></li>
+            <li>1月2日のレートを探す<code className="mt-1 block text-xs text-white">配当金 5.34ドル<br />1ドル 157円</code></li>
             <li aria-hidden><ArrowRight size={17} className="rotate-90 text-accent-teal md:rotate-0" /></li>
-            <li>ブラウザで掛け算<code className="mt-1 block text-xs text-white">5.34 × 142.1 = 758.814</code></li>
+            <li>ブラウザで掛け算<code className="mt-1 block text-xs text-white">5.34 × 157 = 838.38</code></li>
           </ol>
-          <p className="mt-3 text-xs leading-relaxed text-slate-300">1月2日を探すのはブラウザです。レート表の取り寄せ時に、NKEという銘柄や5.34ドルという金額は送りません。出力するCSVでは四捨五入して759円です。</p>
+          <p className="mt-3 text-xs leading-relaxed text-slate-300">1月2日を探すのはブラウザです。レート表の取り寄せ時に、NKEという銘柄や5.34ドルという金額は送りません。出力するCSVでは四捨五入して838円です。</p>
         </div>
         <Down />
         <div className="rounded-xl bg-teal-400/10 p-3 text-center font-semibold text-white">集計した明細と合計をブラウザに表示</div>

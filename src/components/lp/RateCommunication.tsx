@@ -8,9 +8,9 @@ export function RateCommunication() {
       </p>
       <div className="my-3 grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-2">
         <span className="flex items-center gap-1 font-semibold">送信 <ArrowRight aria-hidden size={17} /></span>
-        <span>例：ブラウザからFirstScopeへ「2024年1〜3月のレート表をください」</span>
+        <span>2025年1〜12月を集計する場合、ブラウザは必要な期間を3か月ずつ指定してFirstScopeにレート表を求めます。</span>
         <span className="flex items-center gap-1 font-semibold">受信 <ArrowLeft aria-hidden size={17} /></span>
-        <span>FirstScopeからブラウザへ、その3か月分の日別レート表が届きます。</span>
+        <span>1〜3月、4〜6月、7〜9月、10〜12月のうち、指定した期間の日別レート表が届きます。</span>
       </div>
       <p className="border-t border-sky-300/20 pt-3 leading-relaxed text-white">
         指定するのは年と3か月ごとの期間です。<strong>CSV、個別の取引日、銘柄、金額は送りません。</strong>
