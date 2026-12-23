@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { useState } from 'react';
 import { IS_ON_SALE, PURCHASE_URL } from '@/config/license';
-import { PRODUCT_NAME } from '@/config/license';
+import { PRODUCT_NAME, PRODUCT_TAGLINE } from '@/config/license';
 import { trackEvent } from '@/lib/analytics';
 
 export default function Navigation() {
@@ -34,7 +34,10 @@ export default function Navigation() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
               </svg>
             </div>
-            <span className="font-bold text-xl tracking-tight">{PRODUCT_NAME}</span>
+            <span className="flex flex-col whitespace-nowrap">
+              <span className="font-bold text-xl leading-6 tracking-tight">{PRODUCT_NAME}</span>
+              <span className="text-[11px] leading-4 text-blue-100 md:hidden lg:block">{PRODUCT_TAGLINE}</span>
+            </span>
           </Link>
 
           {/* Desktop Navigation */}

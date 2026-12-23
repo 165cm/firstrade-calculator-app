@@ -2,6 +2,7 @@
 'use client';
 
 import { useState, useRef, useEffect, useCallback } from 'react';
+import Link from 'next/link';
 import { MessageCircle, X, Send, Copy, Check, ExternalLink, Loader2 } from 'lucide-react';
 import { FAQ_DATA, POPULAR_QUESTIONS, searchFAQ, type FAQItem } from '@/data/faqData';
 
@@ -14,6 +15,25 @@ interface Message {
 
 const MAX_EXCHANGES = 5;
 const CONTACT_FORM_URL = 'https://majestic-gateway-e4a.notion.site/2d3e8c4088938053a31df1916c843dd0?pvs=105';
+
+// FAQの回答にある [文字](URL) をリンクにする（サイト内とhttpsのみ）
+function renderWithLinks(text: string) {
+    return text.split(/(\[[^\]]+\]\((?:\/(?!\/)|https:\/\/)[^)\s]*\))/g).map((part, index) => {
+        const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+        if (!link) return part;
+        const external = link[2].startsWith('https://');
+        return (
+            <Link
+                key={index}
+                href={link[2]}
+                className="text-blue-600 dark:text-blue-300 underline"
+                {...(external && { target: '_blank', rel: 'noopener noreferrer' })}
+            >
+                {link[1]}
+            </Link>
+        );
+    });
+}
 
 export function ChatSupport() {
     const [isOpen, setIsOpen] = useState(false);
@@ -365,7 +385,7 @@ ${userQuestions}
                                         }
                   `}
                                 >
-                                    {message.content}
+                                    {message.type === 'bot' ? renderWithLinks(message.content) : message.content}
                                 </div>
                             </div>
                         ))}

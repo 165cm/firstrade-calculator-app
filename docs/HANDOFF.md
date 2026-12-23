@@ -71,7 +71,7 @@
 
 ### A-1. コードの変更（PRを作る）
 1. `src/config/license.ts`
-   - `CURRENT_EDITION` を2026年版に：`year: '2026'`、`label: '2026年版'`、`validUntil: '2027年12月'`、`price: '$25'`、`priceJpyApprox`（その時の為替で）
+   - `CURRENT_EDITION` を2026年版に：`label: '2026年版'`、`validUntil: '2027年12月'`、`price: '$25'`、`priceJpyApprox`（その時の為替で）
    - `SALES_STATUS` を `'presale'` に
    - `PURCHASE_URL` の既定値を2026年版の商品URLに
    - `RETURNING_USER_NOTICE` を先行販売中の文言に（例：「お届けしたメールのクーポンで先行購入いただけます」）

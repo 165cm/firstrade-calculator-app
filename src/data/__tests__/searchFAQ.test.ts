@@ -55,12 +55,21 @@ describe('searchFAQ', () => {
         ['土日のレートはどうなる', ['exchange-4']],
         ['ログイン情報は必要？', ['csv-privacy']],
         ['e-Taxに取り込める？', ['export-2']],
+        ['返金できますか', ['license-4']],
+        ['キャンセルしたい', ['license-4']],
+        ['間違えて購入しました', ['license-4']],
+        ['スマホで使えますか', ['getting-started-4']],
+        ['iPhoneでも使える？', ['getting-started-4']],
+        ['Macで動きますか', ['getting-started-4']],
+        ['SBI証券に対応していますか', ['getting-started-5']],
+        ['楽天証券でも使える？', ['getting-started-5']],
+        ['他の証券会社のCSVは読み込めますか', ['getting-started-5']],
         ['損失が消えている', ['feature-gainloss-2']],
     ])('「%s」に合うFAQを最初に返す', (query, expected) => {
         expect(expected).toContain(top(query));
     });
 
-    test.each(['', '   ', '？', '今日の天気は？', '返金できますか', 'スマホで使えますか', 'SBI証券に対応していますか', 'ください', '楽天証券でも使える？', 'こんにちは'])(
+    test.each(['', '   ', '？', '今日の天気は？', 'NISAに対応していますか', '本社はどこですか', 'ください', 'こんにちは'])(
         '答えのない「%s」では無関係なFAQを返さない',
         query => expect(searchFAQ(query)).toEqual([]),
     );

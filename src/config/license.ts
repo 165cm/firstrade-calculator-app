@@ -4,8 +4,6 @@
 // ※ ライセンス判定そのものはサーバーの環境変数 GUMROAD_PRODUCTS で行う
 
 export const CURRENT_EDITION = {
-  /** 年度（製品名・タイトルに使用） */
-  year: '2025',
   /** 版名 */
   label: '2025年版',
   /** 有効期限の表示 */
@@ -60,8 +58,10 @@ export const SALES_NOTICE: { short: string; long: string } | null =
       }
       : null;
 
-/** 製品名（例: FirstScope 2025） */
-export const PRODUCT_NAME = `FirstScope ${CURRENT_EDITION.year}`;
+/** 製品名。対象年と申告年を取り違えやすいため年度は付けず、版名（CURRENT_EDITION.label）で区別する */
+export const PRODUCT_NAME = 'FirstScope';
+/** 製品名に添える説明 */
+export const PRODUCT_TAGLINE = 'Firstrade専用 円換算・集計ツール';
 
 /**
  * 既存ユーザー向けのお知らせ（LPに表示）。表示しない場合は null
