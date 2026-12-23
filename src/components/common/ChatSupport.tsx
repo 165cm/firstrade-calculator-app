@@ -23,6 +23,7 @@ export function ChatSupport() {
     const [showSummary, setShowSummary] = useState(false);
     const [copied, setCopied] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
+    const [relatedFAQs, setRelatedFAQs] = useState<FAQItem[]>([]);
     const [useAI, setUseAI] = useState(false);
     // FAQ検索中の入力は、後からAIを有効にしても送信しない。
     const aiHistoryStart = useRef(0);
@@ -123,6 +124,7 @@ export function ChatSupport() {
         };
 
         setMessages(prev => [...prev, userMessage]);
+        setRelatedFAQs(prev => prev.filter(item => item.id !== faq.id));
         setIsLoading(true);
 
         try {
@@ -174,6 +176,7 @@ export function ChatSupport() {
 
         setMessages(prev => [...prev, userMessage]);
         setInputValue('');
+        setRelatedFAQs([]);
         setIsLoading(true);
 
         try {
@@ -185,6 +188,7 @@ export function ChatSupport() {
             } else {
                 // FAQ検索フォールバック
                 const results = searchFAQ(inputValue);
+                setRelatedFAQs(results.slice(1, 4));
                 if (results.length > 0) {
                     response = `「${results[0].question}」についてですね。\n\n${results[0].answer}`;
                 } else {
@@ -267,6 +271,7 @@ ${userQuestions}
         setUseAI(false);
         aiHistoryStart.current = 0;
         setMessages([]);
+        setRelatedFAQs([]);
         setExchangeCount(0);
         setShowSummary(false);
         setInputValue('');
@@ -416,16 +421,16 @@ ${userQuestions}
                     {/* よくある質問ボタン（5回未満の場合のみ） */}
                     {!showSummary && exchangeCount < MAX_EXCHANGES && !isLoading && (
                         <div className="px-4 py-3 border-t border-slate-100 dark:border-slate-700 bg-white dark:bg-slate-800">
-                            <p className="text-xs text-slate-500 dark:text-slate-400 mb-2">よくある質問:</p>
+                            <p className="text-xs text-slate-500 dark:text-slate-400 mb-2">{relatedFAQs.length > 0 ? '関連する質問:' : 'よくある質問:'}</p>
                             <div className="flex flex-wrap gap-2">
-                                {popularFAQs.slice(0, 3).map(faq => (
+                                {(relatedFAQs.length > 0 ? relatedFAQs : popularFAQs.slice(0, 3)).map(faq => (
                                     <button
                                         key={faq.id}
                                         onClick={() => handleAnswer(faq)}
                                         disabled={isLoading}
                                         className="text-xs px-3 py-1.5 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-white rounded-full transition-colors truncate max-w-full disabled:opacity-50"
                                     >
-                                        {faq.question.slice(0, 15)}...
+                                        {faq.question}
                                     </button>
                                 ))}
                             </div>

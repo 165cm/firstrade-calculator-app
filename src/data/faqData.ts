@@ -1,5 +1,6 @@
 // src/data/faqData.ts
 import { CURRENT_EDITION, IS_ON_SALE, SALES_NOTICE } from '@/config/license';
+import { createFaqSearch } from '@/utils/faqSearch';
 // チャットサポート用のFAQデータ
 
 export interface FAQItem {
@@ -19,7 +20,7 @@ export const FAQ_DATA: FAQItem[] = [
         category: 'はじめに',
         question: 'CSVの取引明細は外部に送信されますか？',
         answer: '配当金・売却損益はCSVを送信せずに、このブラウザで集計します。FirstradeのIDやパスワードも不要です。保存は全機能共通で選べます。保存しない場合は再読み込みで一時データが消えます。以前の保存分も消すには「全機能の金融データを削除」を使います。元のCSVは消えません。\n\n為替レートの取得やアクセス解析などには通信を使います。「株価を自動取得」を押すと銘柄コードがサーバーに送られます。FAQの検索はブラウザ内で行い、AIをオンにした場合はその後の質問と会話履歴をGoogleのGeminiに送信します。',
-        keywords: ['プライバシー', '外部送信', '安全', '個人情報', '保存', 'セキュリティ']
+        keywords: ['プライバシー', '外部送信', '安全', '個人情報', '保存', 'セキュリティ', 'ログイン', 'パスワード']
     },
     {
         id: 'getting-started-1',
@@ -51,7 +52,7 @@ export const FAQ_DATA: FAQItem[] = [
         category: 'CSVファイル',
         question: 'CSVファイルはどこからダウンロードできますか？',
         answer: 'Firstradeにログイン後、以下の場所からダウンロードできます：\n\n配当金CSV:\nAccounts → Tax Center → Download Account Information → 「Excel CSV files」を選び、期間を確定申告する年の1月1日〜12月31日にしてDOWNLOAD\n\n売却損益CSV:\nAccounts → Gain/Loss → 確定申告する年が表示されていることを確認して「Download CSV」\n\n画面つきの手順は[CSVのダウンロード方法](/guide/csv)をご覧ください。',
-        keywords: ['CSV', 'ダウンロード', '取得', 'どこ', 'Firstrade', 'Tax Center']
+        keywords: ['CSV', 'ダウンロード', '取得', '入手', 'Firstrade', 'Tax Center']
     },
     {
         id: 'csv-2',
@@ -65,7 +66,7 @@ export const FAQ_DATA: FAQItem[] = [
         category: 'CSVファイル',
         question: 'CSVファイルが読み込めません',
         answer: '以下を確認してください：\n\n1. ファイル形式: .csv形式になっていますか？\n2. ダウンロード元: Firstradeの Tax Center からダウンロードしたファイルですか？\n3. 文字コード: ファイルを開いて編集していませんか？（編集すると形式が崩れることがあります）\n\n解決しない場合は、お問い合わせフォームからご連絡ください。',
-        keywords: ['読み込めない', 'エラー', '失敗', 'できない', '読み込み']
+        keywords: ['CSVが読み込めない', '読み込めない', '読み込めません', '読み込みできない', '開けない', 'エラー', '失敗', 'できない', '読み込み']
     },
 
     // ========================================
@@ -76,7 +77,7 @@ export const FAQ_DATA: FAQItem[] = [
         category: '為替レート',
         question: '為替レートはどこから取得していますか？',
         answer: '欧州中央銀行（ECB）が公表する為替レートを使用しています。\n\nFrankfurter APIというオープンソースサービスを通じて取得しており、取得元が明確で誰でも確認できます。換算に使ったレートはCSVにも出力されます。\n\nなお、国税庁が原則とするのはTTM（仲値）です。ECBの参照レートとの差は通常わずかですが、金額の大きい取引はTTMでのご確認をおすすめします。',
-        keywords: ['為替', 'レート', 'どこ', '取得', 'ECB', 'Frankfurter', '信頼性']
+        keywords: ['為替', 'レート', '取得', 'ECB', 'Frankfurter', '信頼性', 'ドル円', '円換算', 'TTM']
     },
     {
         id: 'exchange-2',
@@ -97,7 +98,7 @@ export const FAQ_DATA: FAQItem[] = [
         category: '為替レート',
         question: '為替レートはいつ更新されますか？',
         answer: '欧州中央銀行（ECB）の公表データに基づき、原則として平日の毎日更新されます。\n\n日本時間の深夜〜早朝に最新レートが反映されます。\n\n※土日・祝日は市場が休みのため、更新はありません（直近の平日レートが適用されます）。',
-        keywords: ['更新', 'いつ', '頻度', '土曜', '週一', 'タイミング', '最新']
+        keywords: ['更新', 'いつ', '頻度', '土曜', '土日', '祝日', '週一', 'タイミング', '最新']
     },
 
     // ========================================
@@ -110,14 +111,14 @@ export const FAQ_DATA: FAQItem[] = [
         answer: IS_ON_SALE || !SALES_NOTICE
           ? `ライセンスはGumroadにて販売しています。\n\n${CURRENT_EDITION.label}ライセンス:\n- 価格: ${CURRENT_EDITION.price}（${CURRENT_EDITION.priceJpyApprox}）\n- 有効期限: ${CURRENT_EDITION.validUntil}末まで\n\n「購入」ボタンからGumroadへ移動できます。`
           : `ライセンスはGumroadにて販売しています。\n\n${SALES_NOTICE.long}`,
-        keywords: ['価格', '料金', '値段', 'いくら', '有効期限', 'ライセンス']
+        keywords: ['価格', '料金', '値段', 'いくら', 'お金', '費用', '有料', '購入', '買い', '買う', '買え', '有効期限', 'いつまで', '期限', 'ライセンス']
     },
     {
         id: 'license-2',
         category: 'ライセンス',
         question: 'ライセンスキーはどこで確認できますか？',
         answer: '購入完了後、Gumroadから送られるメールにライセンスキーが記載されています。\n\nメールが届かない場合は、Gumroadの購入履歴からも確認できます。\n\n迷惑メールフォルダも確認してください。',
-        keywords: ['ライセンスキー', '確認', 'どこ', 'メール', '届かない']
+        keywords: ['ライセンスキー', '確認', 'メール', '届かない', '届きません', '届いていない', '見つからない']
     },
     {
         id: 'license-3',
@@ -142,7 +143,7 @@ export const FAQ_DATA: FAQItem[] = [
         category: '配当金明細',
         question: '月次サマリーはどこで見れますか？',
         answer: 'CSVを読み込むと、画面下部に月ごとの集計と年間サマリーが自動表示されます。\n\n配当金、利子、源泉徴収額がそれぞれ月ごとにまとめられています。',
-        keywords: ['月次', 'サマリー', '集計', '合計', '月ごと']
+        keywords: ['配当金', '月次', 'サマリー', '集計', '合計', '月ごと']
     },
     {
         id: 'feature-gainloss-2',
@@ -199,7 +200,7 @@ export const FAQ_DATA: FAQItem[] = [
         category: 'トラブル',
         question: 'データをリセットしたい',
         answer: '各機能ページに「入力データをリセット」ボタンがあります。\n\nこのボタンをクリックすると、読み込んだデータがクリアされ、最初からやり直せます。\n\n※ブラウザのローカルストレージに保存されたデータも削除されます。',
-        keywords: ['リセット', 'クリア', '削除', 'やり直し', '最初から']
+        keywords: ['リセット', 'クリア', '削除', '消したい', '消去', '消す', 'やり直し', '最初から']
     },
     {
         id: 'trouble-3',
@@ -271,19 +272,5 @@ export const POPULAR_QUESTIONS = [
     'getting-started-2', // 無料で使える機能はありますか？
 ];
 
-// キーワード検索
-export function searchFAQ(query: string): FAQItem[] {
-    if (!query.trim()) return [];
-
-    const normalizedQuery = query.toLowerCase();
-
-    return FAQ_DATA.filter(item => {
-        // 質問文に含まれているか
-        if (item.question.toLowerCase().includes(normalizedQuery)) return true;
-        // 回答文に含まれているか
-        if (item.answer.toLowerCase().includes(normalizedQuery)) return true;
-        // キーワードに含まれているか
-        if (item.keywords.some(kw => kw.toLowerCase().includes(normalizedQuery))) return true;
-        return false;
-    }).slice(0, 5); // 最大5件
-}
+// キーワード・文章での検索（関連度の高い順、最大5件）
+export const searchFAQ = createFaqSearch(FAQ_DATA);
