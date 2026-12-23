@@ -5,9 +5,13 @@ import { CURRENT_EDITION, IS_ON_SALE, UPCOMING_EDITION } from '@/config/license'
 
 const FAQS: { question: string; answer: string }[] = [
   {
+    question: 'FirstScopeで確定申告書の作成や提出はできますか？',
+    answer: '申告書の作成やe-Taxへの送信には対応していません。Firstradeの取引明細を円換算し、配当金や売却損益を集計するところまでをお手伝いします。',
+  },
+  {
     question: '無料でどこまで使えますか？',
     answer:
-      'デモデータですべての機能をお試しいただけます。ご自身のCSVを読み込んだ場合も、ドル建ての年間合計と明細の一部を画面で確認でき、正しく計算できるかを無料で確かめられます。確定申告に使う円換算の合計、すべての明細、CSVの出力はライセンスでご利用いただけます。',
+      'デモデータですべての機能をお試しいただけます。ご自身のCSVを読み込んだ場合も、ドル建ての年間合計と明細の一部を画面で確認でき、読み込み結果を無料で確認できます。確定申告に使う円換算の合計、すべての明細、CSVの出力はライセンスでご利用いただけます。',
   },
   {
     question: 'CSVはどこからダウンロードしますか？',
@@ -17,7 +21,7 @@ const FAQS: { question: string; answer: string }[] = [
   {
     question: '入力したデータは安全ですか？',
     answer:
-      'CSVの内容はサーバーに送信されず、お使いのブラウザの中だけで計算・保存されます。「入力データをリセット」でいつでも削除できます。',
+      '配当金・売却損益はCSVを送信せずにブラウザ内で集計します。保存した計算結果は各画面の「入力データをリセット」で削除できます。任意の「株価を自動取得」を使うと、銘柄コードをサーバーに送信します。',
   },
   {
     question: '為替レートは何を使っていますか？',
@@ -27,13 +31,13 @@ const FAQS: { question: string; answer: string }[] = [
   {
     question: 'Form 1042-Sが届くのを待つべきですか？',
     answer:
-      '1042-Sは発行期限が3月15日のため、申告期限に間に合わないことが多い書類です。まずFirstScopeのデータで期限内に申告し、1042-Sが届いてから内容を確認する進め方が一般的です。',
+      'CSVの源泉徴収額は、Form 1042-Sの記載と一致しない場合があります。書類が申告期限までに届かない場合の対応は、税務署や税理士にご確認ください。',
   },
   {
     question: 'ライセンスの有効期限は？',
     answer: IS_ON_SALE
       ? `${CURRENT_EDITION.label}は${CURRENT_EDITION.validUntil}末までご利用いただけます。購入時の${CURRENT_EDITION.price}以外に追加料金はかかりません。`
-      : `${UPCOMING_EDITION.label}は${UPCOMING_EDITION.releaseDate}発売予定で、${UPCOMING_EDITION.validUntil}末までご利用いただけます。購入時の${CURRENT_EDITION.price}以外に追加料金はかかりません。`,
+      : `${UPCOMING_EDITION.label}は${UPCOMING_EDITION.releaseDate}から一般販売予定で、${UPCOMING_EDITION.validUntil}末までご利用いただけます。購入時の${CURRENT_EDITION.price}以外に追加料金はかかりません。`,
   },
 ];
 

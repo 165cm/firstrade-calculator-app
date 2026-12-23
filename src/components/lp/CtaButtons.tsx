@@ -24,7 +24,7 @@ export function CtaButtons({ placement, className = '' }: Props) {
           className="group inline-flex items-center justify-center px-8 py-4 text-base font-bold text-navy-900 bg-white rounded-full hover:bg-brand-50 transition-all shadow-[0_0_20px_rgba(255,255,255,0.3)] hover:shadow-[0_0_30px_rgba(255,255,255,0.5)] hover:-translate-y-0.5"
         >
           <PlayCircle className="mr-2 h-4 w-4" />
-          デモで30秒体験（登録不要）
+          無料デモで集計結果を見る
         </TrackedLink>
         {SALES_NOTICE && (
           <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm text-slate-200">
@@ -56,7 +56,7 @@ export function CtaButtons({ placement, className = '' }: Props) {
         className="inline-flex items-center justify-center px-8 py-4 text-base font-medium text-slate-200 bg-white/5 border border-white/15 rounded-full hover:bg-white/10 hover:text-white transition-all backdrop-blur-md hover:-translate-y-0.5"
       >
         <PlayCircle className="mr-2 h-4 w-4" />
-        デモで30秒体験（登録不要）
+        無料デモで集計結果を見る
       </TrackedLink>
     </div>
   );

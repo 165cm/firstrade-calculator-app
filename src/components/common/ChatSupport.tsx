@@ -2,6 +2,7 @@
 'use client';
 
 import { useState, useRef, useEffect, useCallback } from 'react';
+import Link from 'next/link';
 import { MessageCircle, X, Send, Copy, Check, ExternalLink, Loader2 } from 'lucide-react';
 import { FAQ_DATA, POPULAR_QUESTIONS, searchFAQ, type FAQItem } from '@/data/faqData';
 
@@ -15,6 +16,25 @@ interface Message {
 const MAX_EXCHANGES = 5;
 const CONTACT_FORM_URL = 'https://majestic-gateway-e4a.notion.site/2d3e8c4088938053a31df1916c843dd0?pvs=105';
 
+// FAQの回答にある [文字](URL) をリンクにする（サイト内とhttpsのみ）
+function renderWithLinks(text: string) {
+    return text.split(/(\[[^\]]+\]\((?:\/(?!\/)|https:\/\/)[^)\s]*\))/g).map((part, index) => {
+        const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+        if (!link) return part;
+        const external = link[2].startsWith('https://');
+        return (
+            <Link
+                key={index}
+                href={link[2]}
+                className="text-blue-600 dark:text-blue-300 underline"
+                {...(external && { target: '_blank', rel: 'noopener noreferrer' })}
+            >
+                {link[1]}
+            </Link>
+        );
+    });
+}
+
 export function ChatSupport() {
     const [isOpen, setIsOpen] = useState(false);
     const [messages, setMessages] = useState<Message[]>([]);
@@ -23,8 +43,11 @@ export function ChatSupport() {
     const [showSummary, setShowSummary] = useState(false);
     const [copied, setCopied] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
-    const [useAI, setUseAI] = useState(true); // AI応答を使用するかどうか
-    const messagesEndRef = useRef<HTMLDivElement>(null);
+    const [relatedFAQs, setRelatedFAQs] = useState<FAQItem[]>([]);
+    const [useAI, setUseAI] = useState(false);
+    // FAQ検索中の入力は、後からAIを有効にしても送信しない。
+    const aiHistoryStart = useRef(0);
+    const messagesRef = useRef<HTMLDivElement>(null);
     const inputRef = useRef<HTMLInputElement>(null);
 
     // 初期メッセージ
@@ -34,7 +57,7 @@ export function ChatSupport() {
                 {
                     id: 'welcome',
                     type: 'bot',
-                    content: 'こんにちは！FirstScopeサポートです。\nご質問をお選びいただくか、自由にご質問ください。AIがお答えします。'
+                    content: 'こんにちは！FirstScopeサポートです。\n質問を選ぶか、キーワードを入力してください。'
                 }
             ]);
         }
@@ -42,13 +65,15 @@ export function ChatSupport() {
 
     // 自動スクロール
     useEffect(() => {
-        messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+        // scrollIntoViewは外側のウィンドウまで動かし、低い画面でヘッダーが隠れる
+        const area = messagesRef.current;
+        area?.scrollTo({ top: area.scrollHeight, behavior: 'smooth' });
     }, [messages]);
 
     // チャットを開いたときに入力欄にフォーカス
     useEffect(() => {
-        if (isOpen) {
-            setTimeout(() => inputRef.current?.focus(), 100);
+        if (isOpen && window.matchMedia('(pointer: fine)').matches) {
+            inputRef.current?.focus({ preventScroll: true });
         }
     }, [isOpen]);
 
@@ -67,7 +92,7 @@ export function ChatSupport() {
                 },
                 body: JSON.stringify({
                     message: userMessage,
-                    history: history.filter(m => m.id !== 'welcome').map(m => ({
+                    history: history.slice(aiHistoryStart.current).filter(m => m.id !== 'welcome').map(m => ({
                         type: m.type,
                         content: m.content
                     }))
@@ -119,6 +144,7 @@ export function ChatSupport() {
         };
 
         setMessages(prev => [...prev, userMessage]);
+        setRelatedFAQs(prev => prev.filter(item => item.id !== faq.id));
         setIsLoading(true);
 
         try {
@@ -170,6 +196,7 @@ export function ChatSupport() {
 
         setMessages(prev => [...prev, userMessage]);
         setInputValue('');
+        setRelatedFAQs([]);
         setIsLoading(true);
 
         try {
@@ -181,6 +208,7 @@ export function ChatSupport() {
             } else {
                 // FAQ検索フォールバック
                 const results = searchFAQ(inputValue);
+                setRelatedFAQs(results.slice(1, 4));
                 if (results.length > 0) {
                     response = `「${results[0].question}」についてですね。\n\n${results[0].answer}`;
                 } else {
@@ -260,7 +288,10 @@ ${userQuestions}
 
     // チャットをリセット
     const handleReset = () => {
+        setUseAI(false);
+        aiHistoryStart.current = 0;
         setMessages([]);
+        setRelatedFAQs([]);
         setExchangeCount(0);
         setShowSummary(false);
         setInputValue('');
@@ -282,6 +313,7 @@ ${userQuestions}
                         : 'bg-blue-600 hover:bg-blue-500'
                     }
         `}
+                aria-expanded={isOpen}
                 aria-label={isOpen ? 'チャットを閉じる' : 'チャットサポートを開く'}
             >
                 {isOpen ? (
@@ -293,22 +325,27 @@ ${userQuestions}
 
             {/* チャットウィンドウ */}
             {isOpen && (
-                <div className="fixed bottom-24 right-6 z-50 w-[360px] max-w-[calc(100vw-2rem)] bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden animate-in slide-in-from-bottom-4 duration-300">
+                <div className="fixed bottom-24 right-4 sm:right-6 z-[60] flex flex-col w-[360px] max-w-[calc(100vw-2rem)] max-h-[calc(100dvh-7rem)] bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-y-auto overscroll-contain animate-fade-up">
                     {/* ヘッダー */}
-                    <div className="bg-gradient-to-r from-blue-600 to-blue-500 px-4 py-3 flex items-center justify-between">
+                    <div className="sticky top-0 z-10 bg-gradient-to-r from-blue-600 to-blue-500 px-4 py-3 flex items-center justify-between">
                         <div className="flex items-center gap-2">
                             <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
                                 <MessageCircle className="w-4 h-4 text-white" />
                             </div>
                             <div>
-                                <h3 className="text-white font-bold text-sm">AIチャットサポート</h3>
-                                <p className="text-blue-100 text-xs">Gemini AIが回答します</p>
+                                <h3 className="text-white font-bold text-sm">ヘルプ・よくある質問</h3>
+                                <p className="text-blue-100 text-xs">{useAI ? 'Geminiが回答します' : 'このブラウザでFAQを検索'}</p>
                             </div>
                         </div>
                         <div className="flex items-center gap-2">
                             {/* AI切り替えトグル */}
                             <button
-                                onClick={() => setUseAI(!useAI)}
+                                disabled={isLoading}
+                                aria-pressed={useAI}
+                                onClick={() => {
+                                    aiHistoryStart.current = messages.length;
+                                    setUseAI(!useAI);
+                                }}
                                 className={`text-xs px-2 py-1 rounded-full transition-colors ${useAI
                                     ? 'bg-white/20 text-white'
                                     : 'bg-white/10 text-white/60'
@@ -327,8 +364,13 @@ ${userQuestions}
                         </div>
                     </div>
 
+                    {useAI && (
+                        <p role="status" className="px-4 py-2 text-xs text-slate-700 dark:text-slate-200">
+                            AIをオンにした後の質問と会話履歴をGoogleのGeminiに送信します。氏名・口座番号・取引明細は入力しないでください。
+                        </p>
+                    )}
                     {/* メッセージエリア */}
-                    <div className="h-80 overflow-y-auto p-4 space-y-4 bg-slate-50 dark:bg-slate-800">
+                    <div ref={messagesRef} className="h-80 min-h-28 overflow-y-auto overscroll-contain p-4 space-y-4 bg-slate-50 dark:bg-slate-800">
                         {messages.map(message => (
                             <div
                                 key={message.id}
@@ -343,7 +385,7 @@ ${userQuestions}
                                         }
                   `}
                                 >
-                                    {message.content}
+                                    {message.type === 'bot' ? renderWithLinks(message.content) : message.content}
                                 </div>
                             </div>
                         ))}
@@ -394,23 +436,21 @@ ${userQuestions}
                                 </div>
                             </div>
                         )}
-
-                        <div ref={messagesEndRef} />
                     </div>
 
                     {/* よくある質問ボタン（5回未満の場合のみ） */}
                     {!showSummary && exchangeCount < MAX_EXCHANGES && !isLoading && (
                         <div className="px-4 py-3 border-t border-slate-100 dark:border-slate-700 bg-white dark:bg-slate-800">
-                            <p className="text-xs text-slate-500 dark:text-slate-400 mb-2">よくある質問:</p>
+                            <p className="text-xs text-slate-500 dark:text-slate-400 mb-2">{relatedFAQs.length > 0 ? '関連する質問:' : 'よくある質問:'}</p>
                             <div className="flex flex-wrap gap-2">
-                                {popularFAQs.slice(0, 3).map(faq => (
+                                {(relatedFAQs.length > 0 ? relatedFAQs : popularFAQs.slice(0, 3)).map(faq => (
                                     <button
                                         key={faq.id}
                                         onClick={() => handleAnswer(faq)}
                                         disabled={isLoading}
                                         className="text-xs px-3 py-1.5 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-white rounded-full transition-colors truncate max-w-full disabled:opacity-50"
                                     >
-                                        {faq.question.slice(0, 15)}...
+                                        {faq.question}
                                     </button>
                                 ))}
                             </div>
@@ -441,10 +481,11 @@ ${userQuestions}
                                     onChange={(e) => setInputValue(e.target.value)}
                                     placeholder="質問を入力..."
                                     disabled={isLoading}
-                                    className="flex-1 px-4 py-2.5 text-sm text-slate-900 dark:text-white bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent disabled:opacity-50"
+                                    className="min-w-0 flex-1 px-4 py-2.5 text-base sm:text-sm text-slate-900 dark:text-white bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent disabled:opacity-50"
                                 />
                                 <button
                                     type="submit"
+                                    aria-label="質問を送信"
                                     disabled={!inputValue.trim() || isLoading}
                                     className="px-4 py-2.5 bg-blue-600 text-white rounded-xl hover:bg-blue-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                                 >

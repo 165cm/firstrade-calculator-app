@@ -239,6 +239,9 @@ export function DividendYieldCalculator({ stockDividends, holdings = [] }: Props
             </div>
           </div>
 
+          <p className="mb-3 text-xs text-slate-600">
+            「株価を自動取得」を押すと、対象の銘柄コードをFirstScopeのサーバーに送信します。
+          </p>
           {/* エラー表示 */}
           {fetchError && (
             <div className="mb-4 bg-red-50 border border-red-200 rounded-lg p-4">

@@ -1,4 +1,5 @@
 // src/utils/dividend/calculateYield.ts
+import { financialStorage } from '@/utils/storage/financialStorage';
 import type { ConvertedDividendRecord } from '@/types/dividend';
 
 /**
@@ -124,7 +125,7 @@ export function getStoredStockPrices(): Record<string, number> {
   if (typeof window === 'undefined') return {};
 
   try {
-    const stored = localStorage.getItem('stockPrices');
+    const stored = financialStorage.getItem('stockPrices');
     return stored ? JSON.parse(stored) : {};
   } catch {
     return {};
@@ -140,7 +141,7 @@ export function saveStockPrice(symbol: string, price: number): void {
   try {
     const prices = getStoredStockPrices();
     prices[symbol] = price;
-    localStorage.setItem('stockPrices', JSON.stringify(prices));
+    financialStorage.setItem('stockPrices', JSON.stringify(prices));
   } catch (error) {
     console.error('株価の保存に失敗:', error);
   }
@@ -155,7 +156,7 @@ export function removeStockPrice(symbol: string): void {
   try {
     const prices = getStoredStockPrices();
     delete prices[symbol];
-    localStorage.setItem('stockPrices', JSON.stringify(prices));
+    financialStorage.setItem('stockPrices', JSON.stringify(prices));
   } catch (error) {
     console.error('株価の削除に失敗:', error);
   }

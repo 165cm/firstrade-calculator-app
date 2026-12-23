@@ -2,6 +2,8 @@
 import { Check, Minus, X } from 'lucide-react';
 import { CURRENT_EDITION } from '@/config/license';
 
+const repeatOffer = <span className="mt-1 block text-xs font-bold text-accent-teal">2年目以降はクーポンで半額（$12.50）</span>;
+
 type Mark = 'good' | 'fair' | 'bad';
 
 interface Row {
@@ -15,14 +17,14 @@ const ROWS: Row[] = [
   {
     label: '費用',
     excel: { mark: 'good', text: '0円' },
-    accountant: { mark: 'bad', text: '数万円〜（一般的な相場）' },
+    accountant: { mark: 'bad', text: '依頼内容により異なる' },
     firstscope: { mark: 'good', text: `${CURRENT_EDITION.price}（${CURRENT_EDITION.priceJpyApprox}）` },
   },
   {
-    label: '作業時間',
-    excel: { mark: 'bad', text: '数時間〜（取引数による）' },
+    label: '集計の手順',
+    excel: { mark: 'bad', text: '明細を整理し、数式を設定' },
     accountant: { mark: 'fair', text: '資料集めとやり取りが必要' },
-    firstscope: { mark: 'good', text: 'CSVを入れて数分' },
+    firstscope: { mark: 'good', text: 'CSVから円換算・集計' },
   },
   {
     label: '為替レート',
@@ -31,10 +33,10 @@ const ROWS: Row[] = [
     firstscope: { mark: 'good', text: '取引日ごとに自動で適用' },
   },
   {
-    label: '計算ミス',
-    excel: { mark: 'bad', text: '手入力・数式のミスが起きやすい' },
-    accountant: { mark: 'good', text: '起きにくい' },
-    firstscope: { mark: 'good', text: '自動計算で手入力なし' },
+    label: '明細の入力',
+    excel: { mark: 'bad', text: '自分で転記・取り込み' },
+    accountant: { mark: 'good', text: '依頼先に資料を提供' },
+    firstscope: { mark: 'good', text: '対応CSVから読み込み' },
   },
   {
     label: '税務の相談',
@@ -50,12 +52,12 @@ function MarkIcon({ mark }: { mark: Mark }) {
   return <X className="h-4 w-4 text-slate-500 flex-shrink-0" aria-label="不向き" />;
 }
 
-function Cell({ mark, text, highlight }: { mark: Mark; text: string; highlight?: boolean }) {
+function Cell({ mark, text, highlight, showOffer }: { mark: Mark; text: string; highlight?: boolean; showOffer?: boolean }) {
   return (
     <td className={`px-3 py-3 align-top ${highlight ? 'bg-brand-500/10' : ''}`}>
       <div className="flex items-start gap-2">
         <MarkIcon mark={mark} />
-        <span className={highlight ? 'text-white font-medium' : 'text-slate-300'}>{text}</span>
+        <span className={highlight ? 'text-white font-medium' : 'text-slate-300'}>{text}{showOffer && repeatOffer}</span>
       </div>
     </td>
   );
@@ -75,7 +77,7 @@ export function ComparisonSection() {
           </h2>
           <p className="text-slate-400 font-light">
             税務の相談が必要なら税理士へ。<br className="sm:hidden" />
-            申告の基礎資料を手早く正確に作るなら、FirstScope。
+            取引明細の円換算と年間集計には、FirstScope。
           </p>
         </div>
 
@@ -97,7 +99,7 @@ export function ComparisonSection() {
                     <dt className={`whitespace-nowrap ${highlight ? 'font-bold text-white' : 'text-slate-400'}`}>{name}</dt>
                     <dd className="flex items-start gap-1.5 text-right">
                       <MarkIcon mark={value.mark} />
-                      <span className={highlight ? 'text-white font-medium' : 'text-slate-300'}>{value.text}</span>
+                      <span className={highlight ? 'text-white font-medium' : 'text-slate-300'}>{value.text}{highlight && row.label === '費用' && repeatOffer}</span>
                     </dd>
                   </div>
                 ))}
@@ -123,7 +125,7 @@ export function ComparisonSection() {
                   <th scope="row" className="px-3 py-3 font-medium text-slate-400 whitespace-nowrap align-top">{row.label}</th>
                   <Cell {...row.excel} />
                   <Cell {...row.accountant} />
-                  <Cell {...row.firstscope} highlight />
+                  <Cell {...row.firstscope} highlight showOffer={row.label === '費用'} />
                 </tr>
               ))}
             </tbody>

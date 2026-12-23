@@ -229,7 +229,7 @@ export default function WashSaleGuidePage() {
                             className="block p-4 bg-white rounded-lg border border-slate-200 hover:border-blue-500 hover:shadow-md transition-all"
                         >
                             <h3 className="font-bold text-slate-900 mb-1">📊 売却損益計算</h3>
-                            <p className="text-sm text-slate-500">CSVをアップロードして損益を計算</p>
+                            <p className="text-sm text-slate-500">CSVを読み込んで損益を計算</p>
                         </Link>
                         <Link
                             href="/faq"

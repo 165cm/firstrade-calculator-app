@@ -9,13 +9,16 @@ import { OPERATOR } from '@/config/legal';
 
 const BASE_URL = 'https://firstrade.nomadkazoku.com';
 
+const siteTitle = 'Firstradeの確定申告準備｜配当金・売却損益の円換算と年間集計 | FirstScope';
+const siteDescription = 'Firstrade証券のCSVから、米国株の配当金・利子・売却損益を取引日ごとの為替レートで円換算し、ブラウザ内で年間集計。登録不要の無料デモで計算結果を確認できます。申告書の作成・提出には対応していません。';
+
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
-    default: `${PRODUCT_NAME} | Firstrade確定申告サポートツール`,
+    default: siteTitle,
     template: `%s | ${PRODUCT_NAME}`,
   },
-  description: 'Firstrade証券の確定申告を効率化。配当金・売却損益の自動計算、為替レート自動取得、CSVエクスポート機能を提供するプロフェッショナル分析ツール。',
+  description: siteDescription,
   keywords: ['Firstrade', '確定申告', '配当金', '売却損益', '為替レート', 'ECB', 'ポートフォリオ', '米国株', '外国税額控除'],
   authors: [{ name: OPERATOR.businessName }],
   creator: OPERATOR.businessName,
@@ -37,8 +40,8 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     siteName: PRODUCT_NAME,
-    title: `${PRODUCT_NAME} | Firstrade確定申告サポートツール`,
-    description: 'Firstrade証券の確定申告を効率化。配当金・売却損益の自動計算、為替レート自動取得、CSVエクスポート機能を提供。',
+    title: siteTitle,
+    description: siteDescription,
     url: BASE_URL,
     locale: 'ja_JP',
     images: [
@@ -46,14 +49,14 @@ export const metadata: Metadata = {
         url: '/images/og-image.png',
         width: 1200,
         height: 630,
-        alt: `${PRODUCT_NAME} - Firstrade確定申告サポートツール`,
+        alt: siteTitle,
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${PRODUCT_NAME} | Firstrade確定申告サポートツール`,
-    description: 'Firstrade証券の確定申告を効率化。配当金・売却損益の自動計算、為替レート自動取得機能を提供。',
+    title: siteTitle,
+    description: siteDescription,
     images: ['/images/og-image.png'],
   },
 }
@@ -102,7 +105,7 @@ export default function RootLayout({
                   '@id': `${BASE_URL}/#website`,
                   url: BASE_URL,
                   name: PRODUCT_NAME,
-                  description: 'Firstrade証券の確定申告を効率化するプロフェッショナル分析ツール',
+                  description: siteDescription,
                   publisher: {
                     '@id': `${BASE_URL}/#organization`,
                   },
@@ -123,14 +126,14 @@ export default function RootLayout({
                   name: PRODUCT_NAME,
                   applicationCategory: 'FinanceApplication',
                   operatingSystem: 'Web Browser',
-                  offers: {
+                  offers: IS_ON_SALE ? {
                     '@type': 'Offer',
                     price: CURRENT_EDITION.priceValue,
                     priceCurrency: 'USD',
-                    availability: IS_ON_SALE ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder',
+                    availability: 'https://schema.org/InStock',
                     description: `${CURRENT_EDITION.label}（${CURRENT_EDITION.validUntil}まで利用可）`,
-                  },
-                  description: 'Firstrade証券の確定申告をサポートするツール。配当金明細、売却損益計算、ポートフォリオ分析機能を提供。',
+                  } : undefined,
+                  description: siteDescription,
                   featureList: [
                     '配当金明細の自動計算',
                     '売却損益の日本円換算',

@@ -1,6 +1,7 @@
 // src/components/simulator/SimulatorAnalysis.tsx
 'use client';
 
+import { financialStorage } from '@/utils/storage/financialStorage';
 import React, { useState, useEffect, useImperativeHandle } from 'react';
 import type { SimulatorSummary, SimulatorEntry } from '@/types/simulator';
 import { parseGainLossText, buildGainLossSummary } from '@/utils/simulator/parseGainLoss';
@@ -33,10 +34,10 @@ export const SimulatorAnalysis = React.forwardRef<SimulatorHandle, Props>(({ onD
     const [defaultRateWarning, setDefaultRateWarning] = useState<string | null>(null);
     const [isInitialized, setIsInitialized] = useState(false);
 
-    // localStorageから分析結果を復元
+    // 保存先から分析結果を復元
     useEffect(() => {
         try {
-            const saved = localStorage.getItem(SUMMARY_STORAGE_KEY);
+            const saved = financialStorage.getItem(SUMMARY_STORAGE_KEY);
             if (saved) {
                 const data = JSON.parse(saved);
                 if (data.summary) {
@@ -65,12 +66,12 @@ export const SimulatorAnalysis = React.forwardRef<SimulatorHandle, Props>(({ onD
         if (!isInitialized) return;
         try {
             if (summary) {
-                localStorage.setItem(SUMMARY_STORAGE_KEY, JSON.stringify({
+                financialStorage.setItem(SUMMARY_STORAGE_KEY, JSON.stringify({
                     summary,
                     defaultRateWarning
                 }));
             } else {
-                localStorage.removeItem(SUMMARY_STORAGE_KEY);
+                financialStorage.removeItem(SUMMARY_STORAGE_KEY);
             }
         } catch (e) {
             console.warn('Failed to save summary to localStorage:', e);
@@ -82,7 +83,7 @@ export const SimulatorAnalysis = React.forwardRef<SimulatorHandle, Props>(({ onD
         setDefaultRateWarning(null);
         setInputCollapsed(false);
         try {
-            localStorage.removeItem(SUMMARY_STORAGE_KEY);
+            financialStorage.removeItem(SUMMARY_STORAGE_KEY);
         } catch (e) {
             console.warn('Failed to clear summary from localStorage:', e);
         }

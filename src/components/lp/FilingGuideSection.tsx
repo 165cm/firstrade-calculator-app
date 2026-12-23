@@ -38,7 +38,7 @@ export function FilingGuideSection() {
             出力したデータは、<br className="sm:hidden" />申告のここで使います
           </h2>
           <p className="text-slate-400 font-light">
-            日本円に換算した数字を、そのまま申告書類の作成に使えます。
+            円換算した金額を元の明細と照合し、申告書類を作成する際の参考にできます。
           </p>
         </div>
 

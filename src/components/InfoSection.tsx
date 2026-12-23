@@ -7,7 +7,7 @@ export default function InfoSection() {
         <div className="grid gap-3 md:grid-cols-3">
           <div className="bg-blue-50 p-3 rounded-lg">
             <h3 className="font-bold mb-1">📱 3ステップで完了</h3>
-            <p className="text-sm">CSVアップロードで為替レート自動取得。面倒な手作業から解放されます。</p>
+            <p className="text-sm">CSVの読み込みで為替レート自動取得。面倒な手作業から解放されます。</p>
           </div>
           <div className="bg-green-50 p-3 rounded-lg">
             <h3 className="font-bold mb-1">💰 基本機能無料</h3>

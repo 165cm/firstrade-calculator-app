@@ -1,5 +1,8 @@
 // src/app/dividend/page.tsx
 'use client';
+import { StorageControls } from '@/components/common/StorageControls';
+import { CalculationDetails } from '@/components/common/CalculationDetails';
+import { financialStorage } from '@/utils/storage/financialStorage';
 import { useState, useEffect } from 'react';
 import { DividendFileUploader } from '@/components/dividend/DividendFileUploader';
 import { DEMO_DIVIDEND_DATA } from '@/utils/demoData';
@@ -18,7 +21,7 @@ import { Footer } from '@/components/common/Footer';
 import { trackEvent } from '@/lib/analytics';
 
 const STORAGE_KEY = 'dividend_data';
-const DEMO_FLAG_KEY = STORAGE_KEY + '_isDemoData';
+const DEMO_FLAG_KEY = `${STORAGE_KEY}_isDemoData` as const;
 
 export default function DividendPage() {
   const [error, setError] = useState<string | null>(null);
@@ -34,17 +37,17 @@ export default function DividendPage() {
   const [hasCachedData, setHasCachedData] = useState(false);
   const [isDemoData, setIsDemoData] = useState(false);
 
-  // 初回マウント時にlocalStorageからデータを復元
+  // 初回マウント時に保存先からデータを復元
   // LPの「デモで体験」（?demo=1）から来た場合は、保存済みデータがなければデモデータを読み込む
   useEffect(() => {
     let hasStoredData = false;
     try {
-      const stored = localStorage.getItem(STORAGE_KEY);
+      const stored = financialStorage.getItem(STORAGE_KEY);
       if (stored) {
         const parsed = JSON.parse(stored);
         setDividendData(parsed);
         setHasCachedData(true);
-        setIsDemoData(localStorage.getItem(DEMO_FLAG_KEY) === 'true');
+        setIsDemoData(financialStorage.getItem(DEMO_FLAG_KEY) === 'true');
         hasStoredData = true;
       }
     } catch (e) {
@@ -127,11 +130,14 @@ export default function DividendPage() {
 
       setDividendData(processedData);
       setHasCachedData(true);
+      if (processedData.dividends.length || processedData.interest.length) {
+        trackEvent(isDemo ? 'demo_complete' : 'calculation_complete', { page: 'dividend' });
+      }
 
-      // localStorageに保存
+      // 保存設定に従って記録
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(processedData));
-        localStorage.setItem(DEMO_FLAG_KEY, isDemo ? 'true' : 'false');
+        financialStorage.setItem(STORAGE_KEY, JSON.stringify(processedData));
+        financialStorage.setItem(DEMO_FLAG_KEY, isDemo ? 'true' : 'false');
       } catch (e) {
         console.error('Failed to save dividend data to localStorage:', e);
       }
@@ -147,8 +153,8 @@ export default function DividendPage() {
   };
 
   const handleClearCache = () => {
-    localStorage.removeItem(STORAGE_KEY);
-    localStorage.removeItem(DEMO_FLAG_KEY);
+    financialStorage.removeItem(STORAGE_KEY);
+    financialStorage.removeItem(DEMO_FLAG_KEY);
     setDividendData({
       dividends: [],
       interest: [],
@@ -169,7 +175,7 @@ export default function DividendPage() {
         <div className="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <h1 className="text-2xl font-bold text-slate-900">配当金明細</h1>
-            <p className="text-sm text-slate-500 mt-1">FirstradeのCSVから配当・利子収入を集計し、確定申告用の円換算データを作成</p>
+            <p className="text-sm text-slate-500 mt-1">Tax CenterのCSVから配当金と利子を円換算し、月別・年間で集計します。</p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
             {!hasData && (
@@ -212,6 +218,7 @@ export default function DividendPage() {
           </div>
         </div>
 
+        <StorageControls />
         <div className="space-y-6">
           {error && (
             <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg shadow-sm" role="alert">
@@ -252,6 +259,7 @@ export default function DividendPage() {
 
           {!isLoading && hasData && (
             <div className="bg-white rounded-xl shadow-sm border border-slate-100 p-4">
+              <CalculationDetails label={`配当金 ${dividendData.dividends.length}件・利子 ${dividendData.interest.length}件`} formula="配当金・利子は、明細ごとのドル金額に取引日の為替レートを掛けて円換算します。" />
               <DividendSummary data={dividendData} isDemo={isDemoData} />
             </div>
           )}

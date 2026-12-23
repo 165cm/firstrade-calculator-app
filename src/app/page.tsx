@@ -1,3 +1,4 @@
+import { ProductPreview } from '@/components/lp/ProductPreview';
 import Link from 'next/link';
 import { OPERATOR } from '@/config/legal';
 import Image from 'next/image';
@@ -37,22 +38,23 @@ export default function Home() {
             </div>
 
             {/* Headline */}
-            <h1 className="animate-fade-up opacity-0 [animation-delay:100ms] text-[2.1rem] leading-[1.3] sm:text-6xl lg:text-7xl font-heading font-extrabold tracking-tight mb-6 sm:leading-[1.2]">
-              <span className="inline-block">Firstradeの確定申告、</span><br />
+            <h1 className="animate-fade-up opacity-0 [animation-delay:100ms] text-[min(8.5vw,3.75rem)] leading-[1.3] lg:text-7xl font-heading font-extrabold tracking-tight mb-6 sm:leading-[1.2]">
+              <span className="inline-block">配当金も売却損益も、</span><br />
               <span className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-brand-300 via-white to-accent-teal drop-shadow-sm">
-                CSVを入れるだけ。
+                まとめて円換算。
               </span>
             </h1>
 
             {/* Subheadline */}
             <p className="animate-fade-up opacity-0 [animation-delay:200ms] text-base sm:text-xl text-slate-300 mb-8 max-w-2xl leading-relaxed font-light tracking-wide">
-              <span className="inline-block">配当金も売却損益も、</span><span className="inline-block">取引日ごとの為替レートで</span><br className="hidden sm:block" />
-              <strong className="inline-block font-semibold text-white">日本円に自動換算・年間集計</strong>。<br />
-              <span className="inline-block">年に何十回もの為替計算と</span><span className="inline-block">Excel作業から解放されます。</span>
+              <strong className="font-semibold text-white">Firstradeの確定申告準備に。</strong><br />
+              取引日ごとに為替レートを調べる手間を省き、<br className="hidden sm:block" />
+              CSVの明細をブラウザで円換算し、年間の合計を算出します。
             </p>
 
             {/* CTA Buttons */}
             <CtaButtons placement="hero" className="animate-fade-up opacity-0 [animation-delay:300ms]" />
+            <p className="mt-4 text-sm leading-relaxed text-slate-300">申告書の作成・提出には対応していません。</p>
 
             {/* Trust points */}
             <ul className="animate-fade-up opacity-0 [animation-delay:400ms] mt-8 grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-6 text-left sm:text-center text-sm text-slate-300">
@@ -66,25 +68,17 @@ export default function Home() {
               </li>
               <li className="flex sm:flex-col items-center gap-2 sm:gap-1">
                 <Lock className="h-4 w-4 text-accent-teal flex-shrink-0" />
-                <span>CSVはサーバーに送信せず<br className="hidden sm:block" />ブラウザ内で計算</span>
+                <span>取引明細はサーバーに送らず<br className="hidden sm:block" />ブラウザ内で計算</span>
               </li>
               <li className="flex sm:flex-col items-center gap-2 sm:gap-1">
                 <CheckCircle2 className="h-4 w-4 text-accent-teal flex-shrink-0" />
-                <span>無料でデモ・計算結果の<br className="hidden sm:block" />一部表示まで試せる</span>
+                <span>デモは無料。ご自身のCSVは<br className="hidden sm:block" />集計結果の一部を無料で確認</span>
               </li>
             </ul>
 
             {/* Product screenshot */}
             <div className="animate-fade-up opacity-0 [animation-delay:500ms] mt-12 w-full max-w-3xl rounded-2xl border border-white/10 bg-white/5 p-2 shadow-2xl shadow-black/40">
-              <Image
-                src="/images/dividend.png"
-                alt="配当金明細の画面（取引日ごとに日本円へ換算し、月次・年間で集計）"
-                width={1280}
-                height={800}
-                priority
-                className="w-full h-auto rounded-xl"
-                sizes="(max-width: 768px) 100vw, 768px"
-              />
+              <ProductPreview hero src="/images/lp/hero.webp" title="配当金の年間集計と月次推移" />
             </div>
 
           </div>
@@ -98,8 +92,7 @@ export default function Home() {
             <div className="max-w-3xl mx-auto flex items-start gap-3 rounded-2xl border border-stone-200 bg-white px-5 py-4 shadow-sm">
               <Gift className="h-5 w-5 text-amber-500 flex-shrink-0 mt-0.5" />
               <p className="text-sm text-stone-700 leading-relaxed">
-                <strong className="text-stone-900">{RETURNING_USER_NOTICE.title}</strong>
-                <span className="mx-1">：</span>
+                <strong className="mb-1 block text-stone-900">{RETURNING_USER_NOTICE.title}</strong>
                 {RETURNING_USER_NOTICE.body}
               </p>
             </div>
@@ -116,11 +109,11 @@ export default function Home() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-20">
             <h2 className="text-3xl sm:text-4xl font-heading font-extrabold text-white mb-6 tracking-tight">
-              なぜFirstradeの確定申告は<br />こんなに面倒なのか？
+              Firstradeの確定申告準備で<br />手間がかかる円換算
             </h2>
             <p className="text-lg text-slate-400 leading-relaxed max-w-2xl mx-auto font-light">
-              国内証券と違い、特定口座のないFirstradeでは<br className="hidden sm:block" />
-              すべての計算を自分で行わなければなりません。
+              配当を受け取った日、株を買った日、売った日。<br className="hidden sm:block" />
+              取引が増えるほど、為替レートの照合と転記に手間がかかります。
             </p>
           </div>
 
@@ -129,17 +122,17 @@ export default function Home() {
             <ProblemCard
               icon={<Database className="w-8 h-8" />}
               title="特定口座がない"
-              description="国内証券のような自動サポートはありません。配当受取も売買も、すべて自分で日本円に換算し記録する必要があります。"
+              description="Firstradeには日本の特定口座がありません。日本での申告に向けて、ドル建ての明細から円換算した金額を整理します。"
             />
             <ProblemCard
               icon={<TrendingUp className="w-8 h-8" />}
-              title="為替レート地獄"
-              description="6月15日の配当、9月20日の配当... 取引のたびにその日の為替レートを調べて計算。年間60回以上繰り返すのは苦痛です。"
+              title="取引日のレート探し"
+              description="同じ銘柄から同じ金額の配当を受け取っても、受取日の為替レートによって円換算額は変わります。"
             />
             <ProblemCard
               icon={<AlertTriangle className="w-8 h-8" />}
-              title="計算ミス = リスク"
-              description="Excelでの手動計算はミスのもと。「その日のレートは？」「掛け算は合ってる？」常に不安がつきまといます。"
+              title="売買の計算は日付が2つ"
+              description="円建ての売却損益を計算するには、取得費と売却代金をそれぞれの日付のレートで円に換算してから差し引きます。"
               isHighlight
             />
           </div>
@@ -155,8 +148,8 @@ export default function Home() {
               <span className="inline-block">FirstScopeで</span><span className="inline-block">解決できること</span>
             </h2>
             <p className="text-lg text-slate-400 leading-relaxed font-light">
-              面倒な単純作業はツールに任せて、<br className="sm:hidden" />
-              本当に大切な投資判断に時間を使いましょう。
+              配当金は月別に、売却損益は銘柄別に。<br className="sm:hidden" />
+              年間の合計と、その内訳を確認できます。
             </p>
           </div>
 
@@ -165,26 +158,26 @@ export default function Home() {
             <FeatureCard
               icon={<Download className="h-6 w-6 text-brand-400" />}
               title="配当金明細"
-              description="Tax CenterのCSVをドロップするだけで、ECBレートで日本円に自動換算。月次・年間サマリーも自動生成。"
-              imageSrc="/images/dividend.png"
+              description="Tax CenterのCSVから配当金と利子を分け、取引日ごとの為替レートで円換算。月ごとの推移をグラフで確認できます。"
+              imageSrc="/images/lp/dividend.webp"
             />
             <FeatureCard
               icon={<TrendingUp className="h-6 w-6 text-accent-teal" />}
               title="売却損益"
-              description="Gain/Lossファイルから譲渡損益計算書に必要なデータを一発出力。特定口座のような利便性を。"
-              imageSrc="/images/gainloss.png"
+              description="Gain/LossのCSVから取得費と売却代金をそれぞれ円換算し、銘柄別・年間の売却損益を集計します。"
+              imageSrc="/images/lp/gainloss.webp"
             />
             <FeatureCard
               icon={<Zap className="h-6 w-6 text-amber-400" />}
               title="損益シミュレーター"
-              description="Tax Centerの損益データをコピペするだけで、今年の確定損益を即座に計算。節税のための損出し戦略に役立ちます。"
-              imageSrc="/images/simulator.png"
+              description="Firstradeの損益データを貼り付けて、売却額や取得費、損益の概算を確認できます。"
+              imageSrc="/images/lp/simulator.webp"
             />
             <FeatureCard
               icon={<Smartphone className="h-6 w-6 text-indigo-400" />}
               title="ポートフォリオ"
-              description="【Beta】CSV不要。Firstradeの画面をコピーして貼り付けるだけで、瞬時に損益やバランスを分析。"
-              imageSrc="/images/portfolio.png"
+              description="【Beta】保有銘柄の情報を貼り付けると、資産配分やセクター別の内訳をグラフで確認できます。"
+              imageSrc="/images/lp/portfolio.webp"
             />
           </div>
 
@@ -210,8 +203,8 @@ export default function Home() {
           <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-16">
             <h2 className="text-3xl font-heading font-extrabold text-white mb-6 tracking-tight">できること / できないこと</h2>
             <p className="text-slate-400 font-light">
-              FirstScopeは「確定申告の補助」に特化したツールです。<br className="hidden sm:block" />
-              機能の範囲を明確にし、あなたのニーズに合うかご確認ください。
+              FirstScopeは、確定申告の参考資料を作るための集計ツールです。<br className="hidden sm:block" />
+              申告の際は、集計結果を元の取引明細と照らし合わせてください。
             </p>
           </div>
 
@@ -226,9 +219,9 @@ export default function Home() {
               </div>
               <ul className="space-y-4">
                 <CanItem text="配当金の日本円換算（ECBレート適用）" />
-                <CanItem text="確定申告用CSV出力" />
+                <CanItem text="集計結果のCSV出力（有料）" />
                 <CanItem text="譲渡損益の計算補助（取得費・譲渡価額）" />
-                <CanItem text="外国税額控除に必要な源泉徴収額の集計" />
+                <CanItem text="CSVの説明欄から読み取れた源泉徴収額の集計" />
               </ul>
             </div>
 
@@ -241,7 +234,7 @@ export default function Home() {
                 <h3 className="text-xl font-bold text-slate-300 font-heading">できないこと</h3>
               </div>
               <ul className="space-y-4">
-                <CannotItem text="税務署への直接申告（e-Tax連携など）" />
+                <CannotItem text="申告書の作成・提出、e-Taxへの直接連携" />
                 <CannotItem text="個別の税務相談（税理士法に抵触するため）" />
                 <CannotItem text="Firstrade以外の証券会社への対応" />
                 <CannotItem text="仮想通貨や他の金融商品の計算" />
@@ -261,6 +254,7 @@ export default function Home() {
             <h2 className="text-3xl font-heading font-extrabold text-white mb-4 tracking-tight">
               ユーザーの声
             </h2>
+            <p className="text-sm text-slate-400">FirstScope利用者アンケートより（掲載許可済み・個人の感想です）</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
@@ -316,7 +310,7 @@ export default function Home() {
                   公開後は利用者の方から寄せられた声をもとに、計算ロジックの見直しを重ね、自動テストで計算結果を検証しながら毎年改良を続けています。
                 </p>
                 <p>
-                  面倒な確定申告の壁は、ツールに任せてサクッと乗り越えていきましょう！
+                  毎年繰り返す為替レートの確認や転記を、少しでも減らせればうれしいです。
                 </p>
               </div>
               <div className="mt-8 flex items-center justify-end gap-4 border-t border-white/5 pt-6">
@@ -345,9 +339,9 @@ export default function Home() {
 
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-16">
-            <h2 className="text-3xl font-heading font-extrabold text-white mb-6 tracking-tight">使い方は、驚くほど簡単</h2>
+            <h2 className="text-3xl font-heading font-extrabold text-white mb-6 tracking-tight">FirstradeのCSVから円換算する手順</h2>
             <p className="text-slate-400 font-light">
-              複雑な設定は一切不要。3ステップで計算が完了します。
+              配当金と売却損益は、それぞれのCSVを使って集計します。
             </p>
           </div>
 
@@ -357,18 +351,18 @@ export default function Home() {
 
             <StepCard
               number="01"
-              title="CSVをアップロード"
-              description="FirstradeからダウンロードしたCSVファイル（Tax Center / Gain&Loss）をドラッグ＆ドロップ。"
+              title="CSVを読み込む"
+              description="FirstradeからダウンロードしたCSVファイル（Tax Center / Gain/Loss）をドラッグ＆ドロップ。"
             />
             <StepCard
               number="02"
-              title="自動計算・処理"
-              description="システムが取引日ごとのECB為替レートを自動取得し、日本円換算と損益計算を一瞬で実行します。"
+              title="取引日ごとに円換算"
+              description="欧州中央銀行（ECB）の参照レートを使い、明細ごとの円換算額をブラウザ内で計算します。"
             />
             <StepCard
               number="03"
               title="結果を確認・保存"
-              description="計算結果は画面で確認でき、Excel形式でダウンロードも可能。そのまま確定申告の基礎資料に。"
+              description="ドル建ての年間合計と明細の一部は無料です。円換算の年間合計、全明細、CSV出力にはライセンスが必要です。"
             />
           </div>
         </div>
@@ -385,12 +379,12 @@ export default function Home() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
           <div className="max-w-2xl mx-auto">
             <h2 className="text-4xl sm:text-5xl font-heading font-extrabold text-white mb-8 leading-tight tracking-tight">
-              確定申告のストレスから、<br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-300 to-accent-teal">今すぐ解放されましょう。</span>
+              まずはデモで、<br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-300 to-accent-teal">円換算の結果を確認。</span>
             </h2>
             <p className="text-lg text-slate-400 mb-10 leading-relaxed font-light">
-              面倒な為替計算と集計作業を自動化して、<br />
-              大切な時間を守りましょう。
+              サンプルの配当明細で、計算方法や年間集計を確認できます。<br />
+              登録も、ご自身のCSVも不要です。
             </p>
 
             <div className="flex justify-center">
@@ -446,7 +440,7 @@ function ProblemCard({ icon, title, description, isHighlight }: { icon: React.Re
     <div className={`
       relative p-8 rounded-3xl border transition-all duration-300 group
       ${isHighlight
-        ? 'bg-brand-900/20 border-brand-500/30 shadow-[0_0_30px_rgba(14,165,233,0.15)] z-10 md:-translate-y-4'
+        ? 'bg-brand-900/20 border-brand-500/30 shadow-[0_0_30px_rgba(14,165,233,0.15)] z-10'
         : 'bg-white/5 border-white/5 hover:border-white/10 hover:bg-white/10'
       }
     `}>
@@ -465,17 +459,7 @@ function ProblemCard({ icon, title, description, isHighlight }: { icon: React.Re
 function FeatureCard({ icon, title, description, imageSrc }: { icon: React.ReactNode; title: string; description: string; imageSrc?: string }) {
   return (
     <div className="group bg-navy-800 rounded-3xl p-2 border border-white/5 hover:border-white/10 transition-all duration-300">
-      {imageSrc && (
-        <div className="w-full aspect-[4/3] mb-4 rounded-2xl overflow-hidden bg-navy-900 relative">
-          <Image
-            src={imageSrc}
-            alt={title}
-            fill
-            className="object-contain p-2 transition-transform duration-500 group-hover:scale-105 opacity-90 group-hover:opacity-100"
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
-          />
-        </div>
-      )}
+      {imageSrc && <ProductPreview src={imageSrc} title={title} />}
       <div className="p-4 pt-2">
         <div className="flex items-center mb-3 text-brand-400">
           <div className="p-2 rounded-lg bg-white/5 border border-white/5 mr-3 group-hover:text-accent-teal transition-colors">{icon}</div>

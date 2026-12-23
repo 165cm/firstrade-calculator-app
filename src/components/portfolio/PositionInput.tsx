@@ -1,6 +1,7 @@
 // src/components/portfolio/PositionInput.tsx
 'use client';
 
+import { financialStorage } from '@/utils/storage/financialStorage';
 import React, { useState, useEffect } from 'react';
 import { Alert, AlertDescription } from '../ui/alert';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
@@ -19,10 +20,10 @@ export const PositionInput: React.FC<Props> = ({ onSubmit, onError, isCollapsed,
   const [cashAmount, setCashAmount] = useState<string>('');
   const [isInitialized, setIsInitialized] = useState(false);
 
-  // localStorageから復元
+  // 保存先から復元
   useEffect(() => {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY);
+      const saved = financialStorage.getItem(STORAGE_KEY);
       if (saved) {
         const data = JSON.parse(saved);
         if (data.text) setText(data.text);
@@ -34,11 +35,12 @@ export const PositionInput: React.FC<Props> = ({ onSubmit, onError, isCollapsed,
     setIsInitialized(true);
   }, []);
 
-  // localStorageに保存
+  // 保存設定に従って記録
   useEffect(() => {
     if (!isInitialized) return;
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ text, cashAmount }));
+      if (!text && !cashAmount) return financialStorage.removeItem(STORAGE_KEY);
+      financialStorage.setItem(STORAGE_KEY, JSON.stringify({ text, cashAmount }));
     } catch (e) {
       console.warn('Failed to save to localStorage:', e);
     }
@@ -65,7 +67,7 @@ export const PositionInput: React.FC<Props> = ({ onSubmit, onError, isCollapsed,
     setText('');
     setCashAmount('');
     try {
-      localStorage.removeItem(STORAGE_KEY);
+      financialStorage.removeItem(STORAGE_KEY);
     } catch (e) {
       console.warn('Failed to clear localStorage:', e);
     }
@@ -154,7 +156,7 @@ export const PositionInput: React.FC<Props> = ({ onSubmit, onError, isCollapsed,
         <Alert>
           <AlertDescription className="text-xs text-gray-500">
             Positions &gt; Stocks のテーブルをコピペ。現金は Balances で確認できます。
-            <span className="block mt-1 text-gray-400">💾 入力データは自動保存されます</span>
+            <span className="block mt-1 text-gray-400">入力データは上の保存設定に従います</span>
           </AlertDescription>
         </Alert>
       </CardContent>
