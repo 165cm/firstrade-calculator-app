@@ -1,3 +1,4 @@
+import { VoiceGuides } from '@/components/lp/VoiceGuides';
 import { ProductPreview } from '@/components/lp/ProductPreview';
 import Link from 'next/link';
 import { OPERATOR } from '@/config/legal';
@@ -190,6 +191,7 @@ export default function Home() {
 
       {/* How to use in filing */}
       <FilingGuideSection />
+      <VoiceGuides />
 
       {/* Comparison */}
       <ComparisonSection />
