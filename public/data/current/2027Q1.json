@@ -1,0 +1,15 @@
+{
+  "startDate": "2027-01-01",
+  "endDate": "2027-03-31",
+  "rates": {
+    "2027-01-01": {
+      "date": "2027-01-01",
+      "rate": {
+        "JPY": 162.6
+      },
+      "source": "Frankfurter",
+      "timestamp": 1798861950713
+    }
+  },
+  "hash": ""
+}
